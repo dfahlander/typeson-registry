@@ -17,7 +17,7 @@ import generateUUID from '../utils/generateUUID.js';
 import {getSyncBytes} from './SyncBlobFile.js';
 
 const require = createRequire(import.meta.url);
-const {implForWrapper} = require('jsdom/lib/generated/idl/utils.js');
+const {implForWrapper} = require('jsdom/lib/generated/idl/webidl2js-internals.js');
 
 const {serializeURLOrigin, parseURL} = whatwgURL;
 

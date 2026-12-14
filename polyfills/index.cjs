@@ -3,6 +3,7 @@
 var node_module = require('node:module');
 
 var _documentCurrentScript = typeof document !== 'undefined' ? document.currentScript : null;
+var _isNode = typeof document === 'undefined' || (typeof module === 'object' && module !== null && typeof module.require === 'function');
 function getDefaultExportFromCjs (x) {
 	return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, 'default') ? x['default'] : x;
 }
@@ -45,12 +46,6 @@ function _arrayLikeToArray(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _arrayWithHoles(r) {
-  if (Array.isArray(r)) return r;
-}
-function _arrayWithoutHoles(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray(r);
-}
 function _assertClassBrand(e, t, n) {
   if ("function" == typeof e ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
   throw new TypeError("Private element is not present on this object");
@@ -84,8 +79,11 @@ function _asyncToGenerator(n) {
     });
   };
 }
-function _callSuper(t, o, e) {
-  return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e));
+function _callSpread(a, e, l) {
+  return a.apply(e, l);
+}
+function _callSuper(e, c, p) {
+  return c = _getPrototypeOf(c), _possibleConstructorReturn(e, _isNativeReflectConstruct() ? Reflect.construct(c, p || [], _getPrototypeOf(e).constructor) : c.apply(e, p));
 }
 function _checkPrivateRedeclaration(e, t) {
   if (t.has(e)) throw new TypeError("Cannot initialize the same private elements twice on an object");
@@ -93,29 +91,29 @@ function _checkPrivateRedeclaration(e, t) {
 function _classCallCheck(a, n) {
   if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
 }
-function _classPrivateFieldGet2(s, a) {
-  return s.get(_assertClassBrand(s, a));
+function _classPrivateFieldGet2(e, r) {
+  return e.get(_assertClassBrand(e, r));
 }
-function _classPrivateFieldInitSpec(e, t, a) {
-  _checkPrivateRedeclaration(e, t), t.set(e, a);
+function _classPrivateFieldInitSpec(t, i, a) {
+  _checkPrivateRedeclaration(t, i), i.set(t, a);
 }
-function _classPrivateFieldSet2(s, a, r) {
-  return s.set(_assertClassBrand(s, a), r), r;
+function _classPrivateFieldSet2(e, r, s) {
+  return e.set(_assertClassBrand(e, r), s), s;
 }
-function _classPrivateMethodInitSpec(e, a) {
-  _checkPrivateRedeclaration(e, a), a.add(e);
+function _classPrivateMethodInitSpec(t, a) {
+  _checkPrivateRedeclaration(t, a), a.add(t);
 }
-function _construct(t, e, r) {
+function _construct(e, o, p) {
   if (_isNativeReflectConstruct()) return Reflect.construct.apply(null, arguments);
-  var o = [null];
-  o.push.apply(o, e);
-  var p = new (t.bind.apply(t, o))();
-  return r && _setPrototypeOf(p, r.prototype), p;
+  var n = [null];
+  n.push.apply(n, o);
+  var l = new (e.bind.apply(e, n))();
+  return p && _setPrototypeOf(l, p.prototype), l;
 }
-function _defineProperties(e, r) {
-  for (var t = 0; t < r.length; t++) {
-    var o = r[t];
-    o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, _toPropertyKey(o.key), o);
+function _defineProperties(r, t) {
+  for (var o = 0; o < t.length; o++) {
+    var i = t[o];
+    i.enumerable = i.enumerable || false, i.configurable = true, "value" in i && (i.writable = true), Object.defineProperty(r, _toPropertyKey(i.key), i);
   }
 }
 function _createClass(e, r, t) {
@@ -123,21 +121,21 @@ function _createClass(e, r, t) {
     writable: false
   }), e;
 }
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) {
-      t && (r = t);
-      var n = 0,
+function _createForOfIteratorHelper(e, t) {
+  var n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"];
+  if (!n) {
+    if (Array.isArray(e) || (n = _unsupportedIterableToArray(e)) || t) {
+      n && (e = n);
+      var o = 0,
         F = function () {};
       return {
         s: F,
         n: function () {
-          return n >= r.length ? {
+          return o >= e.length ? {
             done: true
           } : {
             done: false,
-            value: r[n++]
+            value: e[o++]
           };
         },
         e: function (r) {
@@ -148,45 +146,54 @@ function _createForOfIteratorHelper(r, e) {
     }
     throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
   }
-  var o,
-    a = true,
-    u = false;
+  var a,
+    i,
+    u = true;
   return {
     s: function () {
-      t = t.call(r);
+      n = n.call(e);
     },
     n: function () {
-      var r = t.next();
-      return a = r.done, r;
+      u = true;
+      var r = n.next();
+      return r.done ? {
+        done: true
+      } : {
+        value: r.value,
+        done: u = false
+      };
     },
     e: function (r) {
-      u = true, o = r;
+      a = true, i = r;
     },
     f: function () {
       try {
-        a || null == t.return || t.return();
+        if (!u && null != n.return) {
+          var r = n.return();
+          if (Object(r) !== r) throw TypeError("iterator result is not an object");
+        }
       } finally {
-        if (u) throw o;
+        if (a) throw i;
       }
     }
   };
 }
-function _defineProperty(e, r, t) {
-  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
-    value: t,
+function _defineProperty(r, t, o) {
+  return (t = _toPropertyKey(t)) in r ? Object.defineProperty(r, t, {
+    value: o,
     enumerable: true,
     configurable: true,
     writable: true
-  }) : e[r] = t, e;
+  }) : r[t] = o, r;
 }
 function _getPrototypeOf(t) {
   return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) {
     return t.__proto__ || Object.getPrototypeOf(t);
   }, _getPrototypeOf(t);
 }
-function _inherits(t, e) {
-  if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function");
-  t.prototype = Object.create(e && e.prototype, {
+function _inherits(t, r) {
+  if ("function" != typeof r && null !== r) throw new TypeError("Super expression must either be null or a function");
+  t.prototype = Object.create(r && r.prototype, {
     constructor: {
       value: t,
       writable: true,
@@ -194,7 +201,7 @@ function _inherits(t, e) {
     }
   }), Object.defineProperty(t, "prototype", {
     writable: false
-  }), e && _setPrototypeOf(t, e);
+  }), r && _setPrototypeOf(t, r);
 }
 function _isNativeFunction(t) {
   try {
@@ -212,30 +219,36 @@ function _isNativeReflectConstruct() {
   })();
 }
 function _iterableToArray(r) {
-  if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r);
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
+    return o;
+  }
 }
-function _iterableToArrayLimit(r, l) {
-  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (null != t) {
-    var e,
+function _iterableToArrayLimit(r, t) {
+  var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    var l,
       n,
       i,
-      u,
-      a = [],
-      f = true,
-      o = false;
+      a,
+      u = [],
+      o = true,
+      f = false;
     try {
-      if (i = (t = t.call(r)).next, 0 === l) ; else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
+      if (i = (e = e.call(r)).next, 0 === t) ; else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0);
     } catch (r) {
-      o = true, n = r;
+      f = true, n = r;
     } finally {
       try {
-        if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
+        if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return;
       } finally {
-        if (o) throw n;
+        if (f) throw n;
       }
     }
-    return a;
+    return u;
   }
 }
 function _nonIterableRest() {
@@ -251,88 +264,88 @@ function _possibleConstructorReturn(t, e) {
 }
 function _regenerator() {
   /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
-  var e,
-    t,
-    r = "function" == typeof Symbol ? Symbol : {},
-    n = r.iterator || "@@iterator",
-    o = r.toStringTag || "@@toStringTag";
-  function i(r, n, o, i) {
-    var c = n && n.prototype instanceof Generator ? n : Generator,
-      u = Object.create(c.prototype);
-    return _regeneratorDefine(u, "_invoke", function (r, n, o) {
-      var i,
-        c,
+  var r,
+    e,
+    o = "function" == typeof Symbol ? Symbol : {},
+    n = o.iterator || "@@iterator",
+    a = o.toStringTag || "@@toStringTag";
+  function i(o, n, a, i) {
+    var u = n && n.prototype instanceof Generator ? n : Generator,
+      f = Object.create(u.prototype);
+    return _regeneratorDefine(f, "_invoke", function (t, o, n) {
+      var a,
+        i,
         u,
         f = 0,
-        p = o || [],
+        p = n || [],
         y = false,
         G = {
           p: 0,
           n: 0,
-          v: e,
-          a: d,
-          f: d.bind(e, 4),
-          d: function (t, r) {
-            return i = t, c = 0, u = e, G.n = r, a;
+          v: r,
+          a: l,
+          f: l.bind(r, 4),
+          d: function (t, e) {
+            return a = t, i = 0, u = r, G.n = e, c;
           }
         };
-      function d(r, n) {
-        for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) {
-          var o,
-            i = p[t],
-            d = G.p,
-            l = i[2];
-          r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0));
+      function l(t, o) {
+        for (i = t, u = o, e = 0; !y && f && !n && e < p.length; e++) {
+          var n,
+            a = p[e],
+            l = G.p,
+            F = a[2];
+          t > 3 ? (n = F === o) && (u = a[(i = a[4]) ? 5 : (i = 3, 3)], a[4] = a[5] = r) : a[0] <= l && ((n = t < 2 && l < a[1]) ? (i = 0, G.v = o, G.n = a[1]) : l < F && (n = t < 3 || a[0] > o || o > F) && (a[4] = t, a[5] = o, G.n = F, i = 0));
         }
-        if (o || r > 1) return a;
-        throw y = true, n;
+        if (n || t > 1) return c;
+        throw y = true, o;
       }
-      return function (o, p, l) {
+      return function (n, p, F) {
         if (f > 1) throw TypeError("Generator is already running");
-        for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) {
-          i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u);
+        for (y && 1 === p && l(p, F), i = p, u = F; (e = i < 2 ? r : u) || !y;) {
+          a || (i ? (i > 1 && (G.n = i < 3 ? -1 : u), l(i, u)) : G.v = u);
           try {
-            if (f = 2, i) {
-              if (c || (o = "next"), t = i[o]) {
-                if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object");
-                if (!t.done) return t;
-                u = t.value, c < 2 && (c = 0);
-              } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1);
-              i = e;
-            } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break;
+            if (f = 2, a) {
+              if (i || (n = "next"), e = a[n]) {
+                if (!(e = e.call(a, u))) throw TypeError("iterator result is not an object");
+                if (!e.done) return e;
+                u = e.value, i < 2 && (i = 0);
+              } else 1 === i && (e = a.return) && e.call(a), i < 2 && (u = TypeError("The iterator does not provide a '" + n + "' method"), i = 1);
+              a = r;
+            } else if ((e = (y = G.n < 0) ? u : t.call(o, G)) !== c) break;
           } catch (t) {
-            i = e, c = 1, u = t;
+            a = r, i = 1, u = t;
           } finally {
             f = 1;
           }
         }
         return {
-          value: t,
+          value: e,
           done: y
         };
       };
-    }(r, o, i), true), u;
+    }(o, a, i), true), f;
   }
-  var a = {};
+  var c = {};
   function Generator() {}
   function GeneratorFunction() {}
   function GeneratorFunctionPrototype() {}
-  t = Object.getPrototypeOf;
-  var c = [][n] ? t(t([][n]())) : (_regeneratorDefine(t = {}, n, function () {
+  e = Object.getPrototypeOf;
+  var u = [][n] ? e(e([][n]())) : (_regeneratorDefine(e = {}, n, function () {
       return this;
-    }), t),
-    u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c);
-  function f(e) {
-    return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e;
+    }), e),
+    f = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(u);
+  function p(r) {
+    return Object.setPrototypeOf ? Object.setPrototypeOf(r, GeneratorFunctionPrototype) : (r.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine(r, a, "GeneratorFunction")), r.prototype = Object.create(f), r;
   }
-  return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine(u), _regeneratorDefine(u, o, "Generator"), _regeneratorDefine(u, n, function () {
+  return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine(f, "constructor", GeneratorFunctionPrototype), _regeneratorDefine(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine(GeneratorFunctionPrototype, a, "GeneratorFunction"), _regeneratorDefine(f), _regeneratorDefine(f, a, "Generator"), _regeneratorDefine(f, n, function () {
     return this;
-  }), _regeneratorDefine(u, "toString", function () {
+  }), _regeneratorDefine(f, "toString", function () {
     return "[object Generator]";
   }), (_regenerator = function () {
     return {
       w: i,
-      m: f
+      m: p
     };
   })();
 }
@@ -362,25 +375,21 @@ function _setPrototypeOf(t, e) {
     return t.__proto__ = e, t;
   }, _setPrototypeOf(t, e);
 }
-function _slicedToArray(r, e) {
-  return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+function _slicedToArray(e, i) {
+  return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest();
 }
-function _toConsumableArray(r) {
-  return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread();
+function _toConsumableArray(t) {
+  var m = _iterableToArray(t);
+  return m === t ? _arrayLikeToArray(t) : m || _unsupportedIterableToArray(t) || _nonIterableSpread();
 }
-function _toPrimitive(t, r) {
-  if ("object" != typeof t || !t) return t;
-  var e = t[Symbol.toPrimitive];
-  if (void 0 !== e) {
-    var i = e.call(t, r);
-    if ("object" != typeof i) return i;
-    throw new TypeError("@@toPrimitive must return a primitive value.");
-  }
-  return ("string" === r ? String : Number)(t);
+function _toPrimitive(t, e) {
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
-function _toPropertyKey(t) {
-  var i = _toPrimitive(t, "string");
-  return "symbol" == typeof i ? i : i + "";
+function _toPropertyKey(r) {
+  var o = _toPrimitive(r, "string");
+  return "symbol" == typeof o ? o : o + "";
 }
 function _typeof(o) {
   "@babel/helpers - typeof";
@@ -391,53 +400,58 @@ function _typeof(o) {
     return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
   }, _typeof(o);
 }
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+function _unsupportedIterableToArray(t, e) {
+  if (t) {
+    if ("string" == typeof t) return _arrayLikeToArray(t, e);
+    var o = {}.toString.call(t).slice(8, -1);
+    return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0;
   }
 }
-function _wrapNativeSuper(t) {
-  var r = "function" == typeof Map ? new Map() : void 0;
-  return _wrapNativeSuper = function (t) {
-    if (null === t || !_isNativeFunction(t)) return t;
-    if ("function" != typeof t) throw new TypeError("Super expression must either be null or a function");
-    if (void 0 !== r) {
-      if (r.has(t)) return r.get(t);
-      r.set(t, Wrapper);
+function _wrapNativeSuper(p) {
+  var n = "function" == typeof Map ? new Map() : void 0;
+  return _wrapNativeSuper = function (p) {
+    if (null === p || !_isNativeFunction(p)) return p;
+    if ("function" != typeof p) throw new TypeError("Super expression must either be null or a function");
+    if (void 0 !== n) {
+      if (n.has(p)) return n.get(p);
+      n.set(p, Wrapper);
     }
     function Wrapper() {
-      return _construct(t, arguments, _getPrototypeOf(this).constructor);
+      return _construct(p, arguments, _getPrototypeOf(this).constructor);
     }
-    return Wrapper.prototype = Object.create(t.prototype, {
+    return Wrapper.prototype = Object.create(p.prototype, {
       constructor: {
         value: Wrapper,
         enumerable: false,
         writable: true,
         configurable: true
       }
-    }), _setPrototypeOf(Wrapper, t);
-  }, _wrapNativeSuper(t);
+    }), _setPrototypeOf(Wrapper, p);
+  }, _wrapNativeSuper(p);
 }
 
-var conversions$1 = require("webidl-conversions");
-var utils$1 = require("./utils.js");
-var ctorRegistrySymbol$1 = utils$1.ctorRegistrySymbol;
+var $conversions$1 = require("webidl-conversions");
+var $webidl2js$1 = require("./webidl2js-internals.js");
+var $enumerablePrototypeMembers$1 = ["toJSON", "href", "toString", "origin", "protocol", "username", "password", "host", "hostname", "port", "pathname", "search", "searchParams", "hash"];
+var $enumerableStaticMembers = ["parse", "canParse"];
+var ctorRegistrySymbol$1 = $webidl2js$1.ctorRegistrySymbol;
 var interfaceName$1 = "URL";
-var $interfaceDescriptor$1 = utils$1.createInterfaceDescriptor();
+var $interfaceDescriptor$1 = $webidl2js$1.createInterfaceDescriptor();
 exports.interfaceDescriptor = $interfaceDescriptor$1;
+function $requireImpl$1(wrapper, globalObject, context) {
+  return $webidl2js$1.requireImplForWrapper(wrapper, $interfaceDescriptor$1, globalObject, interfaceName$1, context);
+}
 exports.is = function (value) {
-  return utils$1.implForWrapperWithInterface(value, $interfaceDescriptor$1) !== null;
+  return $webidl2js$1.implForWrapperWithInterface(value, $interfaceDescriptor$1) !== null;
 };
 exports.isImpl = function (value) {
-  return utils$1.isObject(value) && value instanceof Impl$1.implementation;
+  return $webidl2js$1.isObject(value) && value instanceof Impl$1.implementation;
 };
 exports.convert = function (globalObject, value) {
   var _ref = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {},
     _ref$context = _ref.context,
     context = _ref$context === void 0 ? "The provided value" : _ref$context;
-  var impl = utils$1.implForWrapperWithInterface(value, $interfaceDescriptor$1);
+  var impl = $webidl2js$1.implForWrapperWithInterface(value, $interfaceDescriptor$1);
   if (impl !== null) {
     return impl;
   }
@@ -448,7 +462,7 @@ function makeWrapper$1(globalObject, newTarget) {
   if (newTarget !== undefined) {
     proto = newTarget.prototype;
   }
-  if (!utils$1.isObject(proto)) {
+  if (!$webidl2js$1.isObject(proto)) {
     proto = globalObject[ctorRegistrySymbol$1]["URL"].prototype;
   }
   return Object.create(proto);
@@ -459,7 +473,7 @@ exports.create = function (globalObject, constructorArgs, privateData) {
 };
 exports.createImpl = function (globalObject, constructorArgs, privateData) {
   var wrapper = exports.create(globalObject, constructorArgs, privateData);
-  return utils$1.implForWrapper(wrapper);
+  return $webidl2js$1.implForWrapper(wrapper);
 };
 exports._internalSetup = function (wrapper, globalObject) {};
 exports.setup = function (wrapper, globalObject) {
@@ -468,8 +482,8 @@ exports.setup = function (wrapper, globalObject) {
   privateData.wrapper = wrapper;
   exports._internalSetup(wrapper, globalObject);
   var impl = new Impl$1.implementation(globalObject, constructorArgs, privateData);
-  utils$1.registerWrapper(wrapper, impl, $interfaceDescriptor$1);
-  impl[utils$1.wrapperSymbol] = wrapper;
+  $webidl2js$1.registerWrapper(wrapper, impl, $interfaceDescriptor$1);
+  impl[$webidl2js$1.wrapperSymbol] = wrapper;
   if (Impl$1.init) {
     Impl$1.init(impl);
   }
@@ -479,8 +493,8 @@ exports["new"] = function (globalObject, newTarget) {
   var wrapper = makeWrapper$1(globalObject, newTarget);
   exports._internalSetup(wrapper, globalObject);
   var impl = Object.create(Impl$1.implementation.prototype);
-  utils$1.registerWrapper(wrapper, impl, $interfaceDescriptor$1);
-  impl[utils$1.wrapperSymbol] = wrapper;
+  $webidl2js$1.registerWrapper(wrapper, impl, $interfaceDescriptor$1);
+  impl[$webidl2js$1.wrapperSymbol] = wrapper;
   if (Impl$1.init) {
     Impl$1.init(impl);
   }
@@ -493,7 +507,7 @@ exports.install = function (globalObject, globalNames) {
   })) {
     return;
   }
-  var ctorRegistry = utils$1.initCtorRegistry(globalObject);
+  var ctorRegistry = $webidl2js$1.initCtorRegistry(globalObject);
   var URL = /*#__PURE__*/function () {
     function URL(url) {
       _classCallCheck(this, URL);
@@ -503,7 +517,7 @@ exports.install = function (globalObject, globalNames) {
       var args = [];
       {
         var curArg = arguments[0];
-        curArg = conversions$1["USVString"](curArg, {
+        curArg = $conversions$1["USVString"](curArg, {
           context: "Failed to construct 'URL': parameter 1",
           globals: globalObject
         });
@@ -512,7 +526,7 @@ exports.install = function (globalObject, globalNames) {
       {
         var _curArg = arguments[1];
         if (_curArg !== undefined) {
-          _curArg = conversions$1["USVString"](_curArg, {
+          _curArg = $conversions$1["USVString"](_curArg, {
             context: "Failed to construct 'URL': parameter 2",
             globals: globalObject
           });
@@ -525,29 +539,20 @@ exports.install = function (globalObject, globalNames) {
       key: "toJSON",
       value: function toJSON() {
         var _this;
-        var $impl = utils$1.implForWrapperWithInterface((_this = this) !== null && _this !== void 0 ? _this : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'toJSON' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this = this) !== null && _this !== void 0 ? _this : globalObject, globalObject, "toJSON");
         return $impl.toJSON();
       }
     }, {
       key: "href",
       get: function get() {
         var _this2;
-        var $impl = utils$1.implForWrapperWithInterface((_this2 = this) !== null && _this2 !== void 0 ? _this2 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get href' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this2 = this) !== null && _this2 !== void 0 ? _this2 : globalObject, globalObject, "get href");
         return $impl["href"];
       },
       set: function set(V) {
         var _this3;
-        var $impl = utils$1.implForWrapperWithInterface((_this3 = this) !== null && _this3 !== void 0 ? _this3 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set href' called on an object that is not a valid instance of URL.");
-        }
-        V = conversions$1["USVString"](V, {
+        var $impl = $requireImpl$1((_this3 = this) !== null && _this3 !== void 0 ? _this3 : globalObject, globalObject, "set href");
+        V = $conversions$1["USVString"](V, {
           context: "Failed to set the 'href' property on 'URL': The provided value",
           globals: globalObject
         });
@@ -556,39 +561,27 @@ exports.install = function (globalObject, globalNames) {
     }, {
       key: "toString",
       value: function toString() {
-        var $impl = utils$1.implForWrapperWithInterface(this, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'toString' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1(this, globalObject, "toString");
         return $impl["href"];
       }
     }, {
       key: "origin",
       get: function get() {
         var _this4;
-        var $impl = utils$1.implForWrapperWithInterface((_this4 = this) !== null && _this4 !== void 0 ? _this4 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get origin' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this4 = this) !== null && _this4 !== void 0 ? _this4 : globalObject, globalObject, "get origin");
         return $impl["origin"];
       }
     }, {
       key: "protocol",
       get: function get() {
         var _this5;
-        var $impl = utils$1.implForWrapperWithInterface((_this5 = this) !== null && _this5 !== void 0 ? _this5 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get protocol' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this5 = this) !== null && _this5 !== void 0 ? _this5 : globalObject, globalObject, "get protocol");
         return $impl["protocol"];
       },
       set: function set(V) {
         var _this6;
-        var $impl = utils$1.implForWrapperWithInterface((_this6 = this) !== null && _this6 !== void 0 ? _this6 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set protocol' called on an object that is not a valid instance of URL.");
-        }
-        V = conversions$1["USVString"](V, {
+        var $impl = $requireImpl$1((_this6 = this) !== null && _this6 !== void 0 ? _this6 : globalObject, globalObject, "set protocol");
+        V = $conversions$1["USVString"](V, {
           context: "Failed to set the 'protocol' property on 'URL': The provided value",
           globals: globalObject
         });
@@ -598,19 +591,13 @@ exports.install = function (globalObject, globalNames) {
       key: "username",
       get: function get() {
         var _this7;
-        var $impl = utils$1.implForWrapperWithInterface((_this7 = this) !== null && _this7 !== void 0 ? _this7 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get username' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this7 = this) !== null && _this7 !== void 0 ? _this7 : globalObject, globalObject, "get username");
         return $impl["username"];
       },
       set: function set(V) {
         var _this8;
-        var $impl = utils$1.implForWrapperWithInterface((_this8 = this) !== null && _this8 !== void 0 ? _this8 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set username' called on an object that is not a valid instance of URL.");
-        }
-        V = conversions$1["USVString"](V, {
+        var $impl = $requireImpl$1((_this8 = this) !== null && _this8 !== void 0 ? _this8 : globalObject, globalObject, "set username");
+        V = $conversions$1["USVString"](V, {
           context: "Failed to set the 'username' property on 'URL': The provided value",
           globals: globalObject
         });
@@ -620,19 +607,13 @@ exports.install = function (globalObject, globalNames) {
       key: "password",
       get: function get() {
         var _this9;
-        var $impl = utils$1.implForWrapperWithInterface((_this9 = this) !== null && _this9 !== void 0 ? _this9 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get password' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this9 = this) !== null && _this9 !== void 0 ? _this9 : globalObject, globalObject, "get password");
         return $impl["password"];
       },
       set: function set(V) {
         var _this0;
-        var $impl = utils$1.implForWrapperWithInterface((_this0 = this) !== null && _this0 !== void 0 ? _this0 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set password' called on an object that is not a valid instance of URL.");
-        }
-        V = conversions$1["USVString"](V, {
+        var $impl = $requireImpl$1((_this0 = this) !== null && _this0 !== void 0 ? _this0 : globalObject, globalObject, "set password");
+        V = $conversions$1["USVString"](V, {
           context: "Failed to set the 'password' property on 'URL': The provided value",
           globals: globalObject
         });
@@ -642,19 +623,13 @@ exports.install = function (globalObject, globalNames) {
       key: "host",
       get: function get() {
         var _this1;
-        var $impl = utils$1.implForWrapperWithInterface((_this1 = this) !== null && _this1 !== void 0 ? _this1 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get host' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this1 = this) !== null && _this1 !== void 0 ? _this1 : globalObject, globalObject, "get host");
         return $impl["host"];
       },
       set: function set(V) {
         var _this10;
-        var $impl = utils$1.implForWrapperWithInterface((_this10 = this) !== null && _this10 !== void 0 ? _this10 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set host' called on an object that is not a valid instance of URL.");
-        }
-        V = conversions$1["USVString"](V, {
+        var $impl = $requireImpl$1((_this10 = this) !== null && _this10 !== void 0 ? _this10 : globalObject, globalObject, "set host");
+        V = $conversions$1["USVString"](V, {
           context: "Failed to set the 'host' property on 'URL': The provided value",
           globals: globalObject
         });
@@ -664,19 +639,13 @@ exports.install = function (globalObject, globalNames) {
       key: "hostname",
       get: function get() {
         var _this11;
-        var $impl = utils$1.implForWrapperWithInterface((_this11 = this) !== null && _this11 !== void 0 ? _this11 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get hostname' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this11 = this) !== null && _this11 !== void 0 ? _this11 : globalObject, globalObject, "get hostname");
         return $impl["hostname"];
       },
       set: function set(V) {
         var _this12;
-        var $impl = utils$1.implForWrapperWithInterface((_this12 = this) !== null && _this12 !== void 0 ? _this12 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set hostname' called on an object that is not a valid instance of URL.");
-        }
-        V = conversions$1["USVString"](V, {
+        var $impl = $requireImpl$1((_this12 = this) !== null && _this12 !== void 0 ? _this12 : globalObject, globalObject, "set hostname");
+        V = $conversions$1["USVString"](V, {
           context: "Failed to set the 'hostname' property on 'URL': The provided value",
           globals: globalObject
         });
@@ -686,19 +655,13 @@ exports.install = function (globalObject, globalNames) {
       key: "port",
       get: function get() {
         var _this13;
-        var $impl = utils$1.implForWrapperWithInterface((_this13 = this) !== null && _this13 !== void 0 ? _this13 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get port' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this13 = this) !== null && _this13 !== void 0 ? _this13 : globalObject, globalObject, "get port");
         return $impl["port"];
       },
       set: function set(V) {
         var _this14;
-        var $impl = utils$1.implForWrapperWithInterface((_this14 = this) !== null && _this14 !== void 0 ? _this14 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set port' called on an object that is not a valid instance of URL.");
-        }
-        V = conversions$1["USVString"](V, {
+        var $impl = $requireImpl$1((_this14 = this) !== null && _this14 !== void 0 ? _this14 : globalObject, globalObject, "set port");
+        V = $conversions$1["USVString"](V, {
           context: "Failed to set the 'port' property on 'URL': The provided value",
           globals: globalObject
         });
@@ -708,19 +671,13 @@ exports.install = function (globalObject, globalNames) {
       key: "pathname",
       get: function get() {
         var _this15;
-        var $impl = utils$1.implForWrapperWithInterface((_this15 = this) !== null && _this15 !== void 0 ? _this15 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get pathname' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this15 = this) !== null && _this15 !== void 0 ? _this15 : globalObject, globalObject, "get pathname");
         return $impl["pathname"];
       },
       set: function set(V) {
         var _this16;
-        var $impl = utils$1.implForWrapperWithInterface((_this16 = this) !== null && _this16 !== void 0 ? _this16 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set pathname' called on an object that is not a valid instance of URL.");
-        }
-        V = conversions$1["USVString"](V, {
+        var $impl = $requireImpl$1((_this16 = this) !== null && _this16 !== void 0 ? _this16 : globalObject, globalObject, "set pathname");
+        V = $conversions$1["USVString"](V, {
           context: "Failed to set the 'pathname' property on 'URL': The provided value",
           globals: globalObject
         });
@@ -730,19 +687,13 @@ exports.install = function (globalObject, globalNames) {
       key: "search",
       get: function get() {
         var _this17;
-        var $impl = utils$1.implForWrapperWithInterface((_this17 = this) !== null && _this17 !== void 0 ? _this17 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get search' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this17 = this) !== null && _this17 !== void 0 ? _this17 : globalObject, globalObject, "get search");
         return $impl["search"];
       },
       set: function set(V) {
         var _this18;
-        var $impl = utils$1.implForWrapperWithInterface((_this18 = this) !== null && _this18 !== void 0 ? _this18 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set search' called on an object that is not a valid instance of URL.");
-        }
-        V = conversions$1["USVString"](V, {
+        var $impl = $requireImpl$1((_this18 = this) !== null && _this18 !== void 0 ? _this18 : globalObject, globalObject, "set search");
+        V = $conversions$1["USVString"](V, {
           context: "Failed to set the 'search' property on 'URL': The provided value",
           globals: globalObject
         });
@@ -752,31 +703,22 @@ exports.install = function (globalObject, globalNames) {
       key: "searchParams",
       get: function get() {
         var _this19;
-        var $impl = utils$1.implForWrapperWithInterface((_this19 = this) !== null && _this19 !== void 0 ? _this19 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get searchParams' called on an object that is not a valid instance of URL.");
-        }
-        return utils$1.getSameObject(this, "searchParams", function () {
-          return utils$1.tryWrapperForImpl($impl["searchParams"]);
+        var $impl = $requireImpl$1((_this19 = this) !== null && _this19 !== void 0 ? _this19 : globalObject, globalObject, "get searchParams");
+        return $webidl2js$1.getSameObject(this, "searchParams", function () {
+          return $webidl2js$1.tryWrapperForImpl($impl["searchParams"]);
         });
       }
     }, {
       key: "hash",
       get: function get() {
         var _this20;
-        var $impl = utils$1.implForWrapperWithInterface((_this20 = this) !== null && _this20 !== void 0 ? _this20 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get hash' called on an object that is not a valid instance of URL.");
-        }
+        var $impl = $requireImpl$1((_this20 = this) !== null && _this20 !== void 0 ? _this20 : globalObject, globalObject, "get hash");
         return $impl["hash"];
       },
       set: function set(V) {
         var _this21;
-        var $impl = utils$1.implForWrapperWithInterface((_this21 = this) !== null && _this21 !== void 0 ? _this21 : globalObject, $interfaceDescriptor$1);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set hash' called on an object that is not a valid instance of URL.");
-        }
-        V = conversions$1["USVString"](V, {
+        var $impl = $requireImpl$1((_this21 = this) !== null && _this21 !== void 0 ? _this21 : globalObject, globalObject, "set hash");
+        V = $conversions$1["USVString"](V, {
           context: "Failed to set the 'hash' property on 'URL': The provided value",
           globals: globalObject
         });
@@ -792,7 +734,7 @@ exports.install = function (globalObject, globalNames) {
         var args = [];
         {
           var curArg = arguments[0];
-          curArg = conversions$1["USVString"](curArg, {
+          curArg = $conversions$1["USVString"](curArg, {
             context: "Failed to execute 'parse' on 'URL': parameter 1",
             globals: globalObject
           });
@@ -801,14 +743,14 @@ exports.install = function (globalObject, globalNames) {
         {
           var _curArg2 = arguments[1];
           if (_curArg2 !== undefined) {
-            _curArg2 = conversions$1["USVString"](_curArg2, {
+            _curArg2 = $conversions$1["USVString"](_curArg2, {
               context: "Failed to execute 'parse' on 'URL': parameter 2",
               globals: globalObject
             });
           }
           args.push(_curArg2);
         }
-        return utils$1.tryWrapperForImpl((_Impl$implementation = Impl$1.implementation).parse.apply(_Impl$implementation, [globalObject].concat(args)));
+        return $webidl2js$1.tryWrapperForImpl((_Impl$implementation = Impl$1.implementation).parse.apply(_Impl$implementation, [globalObject].concat(args)));
       }
     }, {
       key: "canParse",
@@ -820,7 +762,7 @@ exports.install = function (globalObject, globalNames) {
         var args = [];
         {
           var curArg = arguments[0];
-          curArg = conversions$1["USVString"](curArg, {
+          curArg = $conversions$1["USVString"](curArg, {
             context: "Failed to execute 'canParse' on 'URL': parameter 1",
             globals: globalObject
           });
@@ -829,7 +771,7 @@ exports.install = function (globalObject, globalNames) {
         {
           var _curArg3 = arguments[1];
           if (_curArg3 !== undefined) {
-            _curArg3 = conversions$1["USVString"](_curArg3, {
+            _curArg3 = $conversions$1["USVString"](_curArg3, {
               context: "Failed to execute 'canParse' on 'URL': parameter 2",
               globals: globalObject
             });
@@ -840,61 +782,12 @@ exports.install = function (globalObject, globalNames) {
       }
     }]);
   }();
-  Object.defineProperties(URL.prototype, _defineProperty({
-    toJSON: {
-      enumerable: true
-    },
-    href: {
-      enumerable: true
-    },
-    toString: {
-      enumerable: true
-    },
-    origin: {
-      enumerable: true
-    },
-    protocol: {
-      enumerable: true
-    },
-    username: {
-      enumerable: true
-    },
-    password: {
-      enumerable: true
-    },
-    host: {
-      enumerable: true
-    },
-    hostname: {
-      enumerable: true
-    },
-    port: {
-      enumerable: true
-    },
-    pathname: {
-      enumerable: true
-    },
-    search: {
-      enumerable: true
-    },
-    searchParams: {
-      enumerable: true
-    },
-    hash: {
-      enumerable: true
-    }
-  }, Symbol.toStringTag, {
+  $webidl2js$1.makeEnumerable(URL.prototype, $enumerablePrototypeMembers$1);
+  Object.defineProperties(URL.prototype, _defineProperty({}, Symbol.toStringTag, {
     value: "URL",
     configurable: true
   }));
-  Object.defineProperties(URL, {
-    parse: {
-      enumerable: true
-    },
-    canParse: {
-      enumerable: true
-    }
-  });
+  $webidl2js$1.makeEnumerable(URL, $enumerableStaticMembers);
   ctorRegistry[interfaceName$1] = URL;
   Object.defineProperty(globalObject, interfaceName$1, {
     configurable: true,
@@ -917,25 +810,29 @@ var URL$1 = /*#__PURE__*/Object.freeze({
 
 var require$$0 = /*@__PURE__*/getAugmentedNamespace(URL$1);
 
-var conversions = require("webidl-conversions");
-var utils = require("./utils.js");
+var $conversions = require("webidl-conversions");
+var $webidl2js = require("./webidl2js-internals.js");
 var Function$1 = require("./Function.js");
-var newObjectInRealm = utils.newObjectInRealm;
-var ctorRegistrySymbol = utils.ctorRegistrySymbol;
+var $enumerablePrototypeMembers = ["append", "delete", "get", "getAll", "has", "set", "sort", "toString", "keys", "values", "entries", "forEach", "size"];
+var newObjectInRealm = $webidl2js.newObjectInRealm;
+var ctorRegistrySymbol = $webidl2js.ctorRegistrySymbol;
 var interfaceName = "URLSearchParams";
-var $interfaceDescriptor = utils.createInterfaceDescriptor();
+var $interfaceDescriptor = $webidl2js.createInterfaceDescriptor();
 exports.interfaceDescriptor = $interfaceDescriptor;
+function $requireImpl(wrapper, globalObject, context) {
+  return $webidl2js.requireImplForWrapper(wrapper, $interfaceDescriptor, globalObject, interfaceName, context);
+}
 exports.is = function (value) {
-  return utils.implForWrapperWithInterface(value, $interfaceDescriptor) !== null;
+  return $webidl2js.implForWrapperWithInterface(value, $interfaceDescriptor) !== null;
 };
 exports.isImpl = function (value) {
-  return utils.isObject(value) && value instanceof Impl.implementation;
+  return $webidl2js.isObject(value) && value instanceof Impl.implementation;
 };
 exports.convert = function (globalObject, value) {
   var _ref = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {},
     _ref$context = _ref.context,
     context = _ref$context === void 0 ? "The provided value" : _ref$context;
-  var impl = utils.implForWrapperWithInterface(value, $interfaceDescriptor);
+  var impl = $webidl2js.implForWrapperWithInterface(value, $interfaceDescriptor);
   if (impl !== null) {
     return impl;
   }
@@ -945,7 +842,7 @@ exports.createDefaultIterator = function (globalObject, target, kind) {
   var ctorRegistry = globalObject[ctorRegistrySymbol];
   var iteratorPrototype = ctorRegistry["URLSearchParams Iterator"];
   var iterator = Object.create(iteratorPrototype);
-  Object.defineProperty(iterator, utils.iterInternalSymbol, {
+  Object.defineProperty(iterator, $webidl2js.iterInternalSymbol, {
     value: {
       target: target,
       kind: kind,
@@ -960,7 +857,7 @@ function makeWrapper(globalObject, newTarget) {
   if (newTarget !== undefined) {
     proto = newTarget.prototype;
   }
-  if (!utils.isObject(proto)) {
+  if (!$webidl2js.isObject(proto)) {
     proto = globalObject[ctorRegistrySymbol]["URLSearchParams"].prototype;
   }
   return Object.create(proto);
@@ -971,7 +868,7 @@ exports.create = function (globalObject, constructorArgs, privateData) {
 };
 exports.createImpl = function (globalObject, constructorArgs, privateData) {
   var wrapper = exports.create(globalObject, constructorArgs, privateData);
-  return utils.implForWrapper(wrapper);
+  return $webidl2js.implForWrapper(wrapper);
 };
 exports._internalSetup = function (wrapper, globalObject) {};
 exports.setup = function (wrapper, globalObject) {
@@ -980,8 +877,8 @@ exports.setup = function (wrapper, globalObject) {
   privateData.wrapper = wrapper;
   exports._internalSetup(wrapper, globalObject);
   var impl = new Impl.implementation(globalObject, constructorArgs, privateData);
-  utils.registerWrapper(wrapper, impl, $interfaceDescriptor);
-  impl[utils.wrapperSymbol] = wrapper;
+  $webidl2js.registerWrapper(wrapper, impl, $interfaceDescriptor);
+  impl[$webidl2js.wrapperSymbol] = wrapper;
   if (Impl.init) {
     Impl.init(impl);
   }
@@ -991,8 +888,8 @@ exports["new"] = function (globalObject, newTarget) {
   var wrapper = makeWrapper(globalObject, newTarget);
   exports._internalSetup(wrapper, globalObject);
   var impl = Object.create(Impl.implementation.prototype);
-  utils.registerWrapper(wrapper, impl, $interfaceDescriptor);
-  impl[utils.wrapperSymbol] = wrapper;
+  $webidl2js.registerWrapper(wrapper, impl, $interfaceDescriptor);
+  impl[$webidl2js.wrapperSymbol] = wrapper;
   if (Impl.init) {
     Impl.init(impl);
   }
@@ -1005,7 +902,7 @@ exports.install = function (globalObject, globalNames) {
   })) {
     return;
   }
-  var ctorRegistry = utils.initCtorRegistry(globalObject);
+  var ctorRegistry = $webidl2js.initCtorRegistry(globalObject);
   var URLSearchParams = /*#__PURE__*/function () {
     function URLSearchParams() {
       _classCallCheck(this, URLSearchParams);
@@ -1013,41 +910,23 @@ exports.install = function (globalObject, globalNames) {
       {
         var curArg = arguments[0];
         if (curArg !== undefined) {
-          if (utils.isObject(curArg)) {
-            if (utils.getMethod(curArg, Symbol.iterator, "Failed to construct 'URLSearchParams': parameter 1") !== undefined) {
-              if (!utils.isObject(curArg)) {
-                throw new globalObject.TypeError("Failed to construct 'URLSearchParams': parameter 1" + " sequence" + " is not an iterable object.");
+          {
+            var sequence;
+            if ($webidl2js.isObject(curArg) && (sequence = $webidl2js.tryConvertSequence(globalObject, curArg, function (item) {
+              if (!$webidl2js.isObject(item)) {
+                throw new globalObject.TypeError("Failed to construct 'URLSearchParams': parameter 1's element is not an iterable object.");
               } else {
                 var V = [];
-                var tmp = curArg;
+                var tmp = item;
                 var _iterator = _createForOfIteratorHelper(tmp),
                   _step;
                 try {
                   for (_iterator.s(); !(_step = _iterator.n()).done;) {
                     var nextItem = _step.value;
-                    if (!utils.isObject(nextItem)) {
-                      throw new globalObject.TypeError("Failed to construct 'URLSearchParams': parameter 1" + " sequence" + "'s element" + " is not an iterable object.");
-                    } else {
-                      var _V = [];
-                      var _tmp = nextItem;
-                      var _iterator2 = _createForOfIteratorHelper(_tmp),
-                        _step2;
-                      try {
-                        for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
-                          var _nextItem = _step2.value;
-                          _nextItem = conversions["USVString"](_nextItem, {
-                            context: "Failed to construct 'URLSearchParams': parameter 1" + " sequence" + "'s element" + "'s element",
-                            globals: globalObject
-                          });
-                          _V.push(_nextItem);
-                        }
-                      } catch (err) {
-                        _iterator2.e(err);
-                      } finally {
-                        _iterator2.f();
-                      }
-                      nextItem = _V;
-                    }
+                    nextItem = $conversions["USVString"](nextItem, {
+                      context: "Failed to construct 'URLSearchParams': parameter 1's element's element",
+                      globals: globalObject
+                    });
                     V.push(nextItem);
                   }
                 } catch (err) {
@@ -1055,46 +934,49 @@ exports.install = function (globalObject, globalNames) {
                 } finally {
                   _iterator.f();
                 }
-                curArg = V;
+                item = V;
               }
-            } else {
-              if (!utils.isObject(curArg)) {
-                throw new globalObject.TypeError("Failed to construct 'URLSearchParams': parameter 1" + " record" + " is not an object.");
+              return item;
+            }, "Failed to construct 'URLSearchParams': parameter 1")) !== undefined) {
+              curArg = sequence;
+            } else if ($webidl2js.isObject(curArg)) {
+              if (!$webidl2js.isObject(curArg)) {
+                throw new globalObject.TypeError("Failed to construct 'URLSearchParams': parameter 1 record is not an object.");
               } else {
                 var result = Object.create(null);
-                var _iterator3 = _createForOfIteratorHelper(Reflect.ownKeys(curArg)),
-                  _step3;
+                var _iterator2 = _createForOfIteratorHelper(Reflect.ownKeys(curArg)),
+                  _step2;
                 try {
-                  for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
-                    var key = _step3.value;
+                  for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+                    var key = _step2.value;
                     var desc = Object.getOwnPropertyDescriptor(curArg, key);
                     if (desc && desc.enumerable) {
                       var typedKey = key;
-                      typedKey = conversions["USVString"](typedKey, {
-                        context: "Failed to construct 'URLSearchParams': parameter 1" + " record" + "'s key",
+                      typedKey = $conversions["USVString"](typedKey, {
+                        context: "Failed to construct 'URLSearchParams': parameter 1 record's key",
                         globals: globalObject
                       });
                       var typedValue = curArg[key];
-                      typedValue = conversions["USVString"](typedValue, {
-                        context: "Failed to construct 'URLSearchParams': parameter 1" + " record" + "'s value",
+                      typedValue = $conversions["USVString"](typedValue, {
+                        context: "Failed to construct 'URLSearchParams': parameter 1 record's value",
                         globals: globalObject
                       });
                       result[typedKey] = typedValue;
                     }
                   }
                 } catch (err) {
-                  _iterator3.e(err);
+                  _iterator2.e(err);
                 } finally {
-                  _iterator3.f();
+                  _iterator2.f();
                 }
                 curArg = result;
               }
+            } else {
+              curArg = $conversions["USVString"](curArg, {
+                context: "Failed to construct 'URLSearchParams': parameter 1",
+                globals: globalObject
+              });
             }
-          } else {
-            curArg = conversions["USVString"](curArg, {
-              context: "Failed to construct 'URLSearchParams': parameter 1",
-              globals: globalObject
-            });
           }
         } else {
           curArg = "";
@@ -1107,17 +989,14 @@ exports.install = function (globalObject, globalNames) {
       key: "append",
       value: function append(name, value) {
         var _this;
-        var $impl = utils.implForWrapperWithInterface((_this = this) !== null && _this !== void 0 ? _this : globalObject, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'append' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl((_this = this) !== null && _this !== void 0 ? _this : globalObject, globalObject, "append");
         if (arguments.length < 2) {
           throw new globalObject.TypeError("Failed to execute 'append' on 'URLSearchParams': 2 arguments required, but only ".concat(arguments.length, " present."));
         }
         var args = [];
         {
           var curArg = arguments[0];
-          curArg = conversions["USVString"](curArg, {
+          curArg = $conversions["USVString"](curArg, {
             context: "Failed to execute 'append' on 'URLSearchParams': parameter 1",
             globals: globalObject
           });
@@ -1125,29 +1004,26 @@ exports.install = function (globalObject, globalNames) {
         }
         {
           var _curArg = arguments[1];
-          _curArg = conversions["USVString"](_curArg, {
+          _curArg = $conversions["USVString"](_curArg, {
             context: "Failed to execute 'append' on 'URLSearchParams': parameter 2",
             globals: globalObject
           });
           args.push(_curArg);
         }
-        return utils.tryWrapperForImpl($impl.append.apply($impl, args));
+        return $webidl2js.tryWrapperForImpl($impl.append.apply($impl, args));
       }
     }, {
       key: "delete",
       value: function _delete(name) {
         var _this2;
-        var $impl = utils.implForWrapperWithInterface((_this2 = this) !== null && _this2 !== void 0 ? _this2 : globalObject, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'delete' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl((_this2 = this) !== null && _this2 !== void 0 ? _this2 : globalObject, globalObject, "delete");
         if (arguments.length < 1) {
           throw new globalObject.TypeError("Failed to execute 'delete' on 'URLSearchParams': 1 argument required, but only ".concat(arguments.length, " present."));
         }
         var args = [];
         {
           var curArg = arguments[0];
-          curArg = conversions["USVString"](curArg, {
+          curArg = $conversions["USVString"](curArg, {
             context: "Failed to execute 'delete' on 'URLSearchParams': parameter 1",
             globals: globalObject
           });
@@ -1156,30 +1032,27 @@ exports.install = function (globalObject, globalNames) {
         {
           var _curArg2 = arguments[1];
           if (_curArg2 !== undefined) {
-            _curArg2 = conversions["USVString"](_curArg2, {
+            _curArg2 = $conversions["USVString"](_curArg2, {
               context: "Failed to execute 'delete' on 'URLSearchParams': parameter 2",
               globals: globalObject
             });
           }
           args.push(_curArg2);
         }
-        return utils.tryWrapperForImpl($impl["delete"].apply($impl, args));
+        return $webidl2js.tryWrapperForImpl($impl["delete"].apply($impl, args));
       }
     }, {
       key: "get",
       value: function get(name) {
         var _this3;
-        var $impl = utils.implForWrapperWithInterface((_this3 = this) !== null && _this3 !== void 0 ? _this3 : globalObject, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl((_this3 = this) !== null && _this3 !== void 0 ? _this3 : globalObject, globalObject, "get");
         if (arguments.length < 1) {
           throw new globalObject.TypeError("Failed to execute 'get' on 'URLSearchParams': 1 argument required, but only ".concat(arguments.length, " present."));
         }
         var args = [];
         {
           var curArg = arguments[0];
-          curArg = conversions["USVString"](curArg, {
+          curArg = $conversions["USVString"](curArg, {
             context: "Failed to execute 'get' on 'URLSearchParams': parameter 1",
             globals: globalObject
           });
@@ -1191,39 +1064,33 @@ exports.install = function (globalObject, globalNames) {
       key: "getAll",
       value: function getAll(name) {
         var _this4;
-        var $impl = utils.implForWrapperWithInterface((_this4 = this) !== null && _this4 !== void 0 ? _this4 : globalObject, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'getAll' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl((_this4 = this) !== null && _this4 !== void 0 ? _this4 : globalObject, globalObject, "getAll");
         if (arguments.length < 1) {
           throw new globalObject.TypeError("Failed to execute 'getAll' on 'URLSearchParams': 1 argument required, but only ".concat(arguments.length, " present."));
         }
         var args = [];
         {
           var curArg = arguments[0];
-          curArg = conversions["USVString"](curArg, {
+          curArg = $conversions["USVString"](curArg, {
             context: "Failed to execute 'getAll' on 'URLSearchParams': parameter 1",
             globals: globalObject
           });
           args.push(curArg);
         }
-        return utils.tryWrapperForImpl($impl.getAll.apply($impl, args));
+        return $webidl2js.tryWrapperForImpl($impl.getAll.apply($impl, args));
       }
     }, {
       key: "has",
       value: function has(name) {
         var _this5;
-        var $impl = utils.implForWrapperWithInterface((_this5 = this) !== null && _this5 !== void 0 ? _this5 : globalObject, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'has' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl((_this5 = this) !== null && _this5 !== void 0 ? _this5 : globalObject, globalObject, "has");
         if (arguments.length < 1) {
           throw new globalObject.TypeError("Failed to execute 'has' on 'URLSearchParams': 1 argument required, but only ".concat(arguments.length, " present."));
         }
         var args = [];
         {
           var curArg = arguments[0];
-          curArg = conversions["USVString"](curArg, {
+          curArg = $conversions["USVString"](curArg, {
             context: "Failed to execute 'has' on 'URLSearchParams': parameter 1",
             globals: globalObject
           });
@@ -1232,7 +1099,7 @@ exports.install = function (globalObject, globalNames) {
         {
           var _curArg3 = arguments[1];
           if (_curArg3 !== undefined) {
-            _curArg3 = conversions["USVString"](_curArg3, {
+            _curArg3 = $conversions["USVString"](_curArg3, {
               context: "Failed to execute 'has' on 'URLSearchParams': parameter 2",
               globals: globalObject
             });
@@ -1245,17 +1112,14 @@ exports.install = function (globalObject, globalNames) {
       key: "set",
       value: function set(name, value) {
         var _this6;
-        var $impl = utils.implForWrapperWithInterface((_this6 = this) !== null && _this6 !== void 0 ? _this6 : globalObject, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'set' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl((_this6 = this) !== null && _this6 !== void 0 ? _this6 : globalObject, globalObject, "set");
         if (arguments.length < 2) {
           throw new globalObject.TypeError("Failed to execute 'set' on 'URLSearchParams': 2 arguments required, but only ".concat(arguments.length, " present."));
         }
         var args = [];
         {
           var curArg = arguments[0];
-          curArg = conversions["USVString"](curArg, {
+          curArg = $conversions["USVString"](curArg, {
             context: "Failed to execute 'set' on 'URLSearchParams': parameter 1",
             globals: globalObject
           });
@@ -1263,68 +1127,50 @@ exports.install = function (globalObject, globalNames) {
         }
         {
           var _curArg4 = arguments[1];
-          _curArg4 = conversions["USVString"](_curArg4, {
+          _curArg4 = $conversions["USVString"](_curArg4, {
             context: "Failed to execute 'set' on 'URLSearchParams': parameter 2",
             globals: globalObject
           });
           args.push(_curArg4);
         }
-        return utils.tryWrapperForImpl($impl.set.apply($impl, args));
+        return $webidl2js.tryWrapperForImpl($impl.set.apply($impl, args));
       }
     }, {
       key: "sort",
       value: function sort() {
         var _this7;
-        var $impl = utils.implForWrapperWithInterface((_this7 = this) !== null && _this7 !== void 0 ? _this7 : globalObject, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'sort' called on an object that is not a valid instance of URLSearchParams.");
-        }
-        return utils.tryWrapperForImpl($impl.sort());
+        var $impl = $requireImpl((_this7 = this) !== null && _this7 !== void 0 ? _this7 : globalObject, globalObject, "sort");
+        return $webidl2js.tryWrapperForImpl($impl.sort());
       }
     }, {
       key: "toString",
       value: function toString() {
         var _this8;
-        var $impl = utils.implForWrapperWithInterface((_this8 = this) !== null && _this8 !== void 0 ? _this8 : globalObject, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'toString' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl((_this8 = this) !== null && _this8 !== void 0 ? _this8 : globalObject, globalObject, "toString");
         return $impl.toString();
       }
     }, {
       key: "keys",
       value: function keys() {
-        var $impl = utils.implForWrapperWithInterface(this, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'keys' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl(this, globalObject, "keys");
         return exports.createDefaultIterator(globalObject, $impl, "key");
       }
     }, {
       key: "values",
       value: function values() {
-        var $impl = utils.implForWrapperWithInterface(this, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'values' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl(this, globalObject, "values");
         return exports.createDefaultIterator(globalObject, $impl, "value");
       }
     }, {
       key: "entries",
       value: function entries() {
-        var $impl = utils.implForWrapperWithInterface(this, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'entries' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl(this, globalObject, "entries");
         return exports.createDefaultIterator(globalObject, $impl, "key+value");
       }
     }, {
       key: "forEach",
       value: function forEach(callback) {
-        var $impl = utils.implForWrapperWithInterface(this, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'forEach' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl(this, globalObject, "forEach");
         if (arguments.length < 1) {
           throw new globalObject.TypeError("Failed to execute 'forEach' on 'iterable': 1 argument required, but only 0 present.");
         }
@@ -1335,7 +1181,7 @@ exports.install = function (globalObject, globalNames) {
         var pairs = Array.from($impl);
         var i = 0;
         while (i < pairs.length) {
-          var _pairs$i$map = pairs[i].map(utils.tryWrapperForImpl),
+          var _pairs$i$map = pairs[i].map($webidl2js.tryWrapperForImpl),
             _pairs$i$map2 = _slicedToArray(_pairs$i$map, 2),
             key = _pairs$i$map2[0],
             value = _pairs$i$map2[1];
@@ -1348,55 +1194,13 @@ exports.install = function (globalObject, globalNames) {
       key: "size",
       get: function get() {
         var _this9;
-        var $impl = utils.implForWrapperWithInterface((_this9 = this) !== null && _this9 !== void 0 ? _this9 : globalObject, $interfaceDescriptor);
-        if ($impl === null) {
-          throw new globalObject.TypeError("'get size' called on an object that is not a valid instance of URLSearchParams.");
-        }
+        var $impl = $requireImpl((_this9 = this) !== null && _this9 !== void 0 ? _this9 : globalObject, globalObject, "get size");
         return $impl["size"];
       }
     }]);
   }();
-  Object.defineProperties(URLSearchParams.prototype, _defineProperty(_defineProperty({
-    append: {
-      enumerable: true
-    },
-    "delete": {
-      enumerable: true
-    },
-    get: {
-      enumerable: true
-    },
-    getAll: {
-      enumerable: true
-    },
-    has: {
-      enumerable: true
-    },
-    set: {
-      enumerable: true
-    },
-    sort: {
-      enumerable: true
-    },
-    toString: {
-      enumerable: true
-    },
-    keys: {
-      enumerable: true
-    },
-    values: {
-      enumerable: true
-    },
-    entries: {
-      enumerable: true
-    },
-    forEach: {
-      enumerable: true
-    },
-    size: {
-      enumerable: true
-    }
-  }, Symbol.toStringTag, {
+  $webidl2js.makeEnumerable(URLSearchParams.prototype, $enumerablePrototypeMembers);
+  Object.defineProperties(URLSearchParams.prototype, _defineProperty(_defineProperty({}, Symbol.toStringTag, {
     value: "URLSearchParams",
     configurable: true
   }), Symbol.iterator, {
@@ -1409,9 +1213,9 @@ exports.install = function (globalObject, globalNames) {
     configurable: true,
     value: "URLSearchParams Iterator"
   }));
-  utils.define(ctorRegistry["URLSearchParams Iterator"], {
+  $webidl2js.define(ctorRegistry["URLSearchParams Iterator"], {
     next: function next() {
-      var internal = this && this[utils.iterInternalSymbol];
+      var internal = this && this[$webidl2js.iterInternalSymbol];
       if (!internal) {
         throw new globalObject.TypeError("next() called on a value that is not a URLSearchParams iterator object");
       }
@@ -1428,7 +1232,7 @@ exports.install = function (globalObject, globalNames) {
       }
       var pair = values[index];
       internal.index = index + 1;
-      return newObjectInRealm(globalObject, utils.iteratorResult(pair.map(utils.tryWrapperForImpl), kind));
+      return newObjectInRealm(globalObject, $webidl2js.iteratorResult(pair.map($webidl2js.tryWrapperForImpl), kind));
     }
   });
   Object.defineProperty(globalObject, interfaceName, {
@@ -1855,18 +1659,33 @@ function cannotHaveAUsernamePasswordPort(url) {
 function hasAnOpaquePath(url) {
   return typeof url.path === "string";
 }
-function URLStateMachine(input, base, encoding, url, stateOverride) {
-  var validationErrors = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : null;
-  this.pointer = 0;
-  this.input = input;
-  this.base = base || null;
-  this.encoding = encoding || "utf-8";
-  this.stateOverride = stateOverride;
-  this.url = url;
-  this.failure = false;
-  this.validationErrors = validationErrors;
-  if (!this.url) {
-    this.url = {
+var fileOtherwiseCodePoints = new Set([p$2("/"), p$2("\\"), p$2("?"), p$2("#")]);
+function startsWithWindowsDriveLetter(input, pointer) {
+  var length = input.length - pointer;
+  return length >= 2 && isWindowsDriveLetterCodePoints$1(input[pointer], input[pointer + 1]) && (length === 2 || fileOtherwiseCodePoints.has(input[pointer + 2]));
+}
+function validateURLUnit(codePoints, pointer, validationErrors) {
+  if (validationErrors === null) {
+    return;
+  }
+  if (isInvalidURLCodePoint$1(codePoints[pointer])) {
+    validationErrors.push("invalid-URL-unit");
+  }
+  if (isInvalidPercentEncoding(codePoints, pointer)) {
+    validationErrors.push("invalid-URL-unit");
+  }
+}
+
+// https://url.spec.whatwg.org/#concept-basic-url-parser
+function basicURLParse(input) {
+  var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var validationErrors = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+  var base = options.baseURL || null;
+  var encoding = options.encoding || "utf-8";
+  var url = options.url;
+  var stateOverride = options.stateOverride;
+  if (!url) {
+    url = {
       scheme: "",
       username: "",
       password: "",
@@ -1876,554 +1695,491 @@ function URLStateMachine(input, base, encoding, url, stateOverride) {
       query: null,
       fragment: null
     };
-    var _res = trimControlChars(this.input);
-    if (_res !== this.input) {
-      var _this$validationError;
-      (_this$validationError = this.validationErrors) === null || _this$validationError === void 0 || _this$validationError.push("invalid-URL-unit");
+    var _trimmed = trimControlChars(input);
+    if (_trimmed !== input) {
+      validationErrors === null || validationErrors === void 0 || validationErrors.push("invalid-URL-unit");
     }
-    this.input = _res;
+    input = _trimmed;
   }
-  var res = trimTabAndNewline(this.input);
-  if (res !== this.input) {
-    var _this$validationError2;
-    (_this$validationError2 = this.validationErrors) === null || _this$validationError2 === void 0 || _this$validationError2.push("invalid-URL-unit");
+  var trimmed = trimTabAndNewline(input);
+  if (trimmed !== input) {
+    validationErrors === null || validationErrors === void 0 || validationErrors.push("invalid-URL-unit");
   }
-  this.input = res;
-  this.state = stateOverride || "scheme start";
-  this.buffer = "";
-  this.atSignSeen = false;
-  this.insideBrackets = false;
-  this.passwordTokenSeen = false;
-  this.input = Array.from(this.input, function (c) {
+  var codePoints = Array.from(trimmed, function (c) {
     return c.codePointAt(0);
   });
-  for (; this.pointer <= this.input.length; ++this.pointer) {
-    var c = this.input[this.pointer];
-    var cStr = isNaN(c) ? undefined : String.fromCodePoint(c);
-
-    // exec state machine
-    var ret = this["parse ".concat(this.state)](c, cStr);
-    if (!ret) {
-      break; // terminate algorithm
-    } else if (ret === failure$1) {
-      this.failure = true;
-      break;
-    }
-  }
-}
-URLStateMachine.prototype.validateURLUnit = function (c) {
-  if (this.validationErrors === null) {
-    return;
-  }
-  if (isInvalidURLCodePoint$1(c)) {
-    this.validationErrors.push("invalid-URL-unit");
-  }
-  if (isInvalidPercentEncoding(this.input, this.pointer)) {
-    this.validationErrors.push("invalid-URL-unit");
-  }
-};
-URLStateMachine.prototype["parse scheme start"] = function parseSchemeStart(c, cStr) {
-  if (infra$2.isASCIIAlpha(c)) {
-    this.buffer += cStr.toLowerCase();
-    this.state = "scheme";
-  } else if (!this.stateOverride) {
-    this.state = "no scheme";
-    --this.pointer;
-  } else {
-    return failure$1;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse scheme"] = function parseScheme(c, cStr) {
-  if (infra$2.isASCIIAlphanumeric(c) || c === p$2("+") || c === p$2("-") || c === p$2(".")) {
-    this.buffer += cStr.toLowerCase();
-  } else if (c === p$2(":")) {
-    if (this.stateOverride) {
-      if (isSpecial(this.url) && !isSpecialScheme$1(this.buffer)) {
-        return false;
-      }
-      if (!isSpecial(this.url) && isSpecialScheme$1(this.buffer)) {
-        return false;
-      }
-      if ((includesCredentials(this.url) || this.url.port !== null) && this.buffer === "file") {
-        return false;
-      }
-      if (this.url.scheme === "file" && this.url.host === "") {
-        return false;
-      }
-    }
-    this.url.scheme = this.buffer;
-    if (this.stateOverride) {
-      if (this.url.port === defaultPort$1(this.url.scheme)) {
-        this.url.port = null;
-      }
-      return false;
-    }
-    this.buffer = "";
-    if (this.url.scheme === "file") {
-      if (this.input[this.pointer + 1] !== p$2("/") || this.input[this.pointer + 2] !== p$2("/")) {
-        var _this$validationError3;
-        (_this$validationError3 = this.validationErrors) === null || _this$validationError3 === void 0 || _this$validationError3.push("special-scheme-missing-following-solidus");
-      }
-      this.state = "file";
-    } else if (isSpecial(this.url) && this.base !== null && this.base.scheme === this.url.scheme) {
-      this.state = "special relative or authority";
-    } else if (isSpecial(this.url)) {
-      this.state = "special authority slashes";
-    } else if (this.input[this.pointer + 1] === p$2("/")) {
-      this.state = "path or authority";
-      ++this.pointer;
-    } else {
-      this.url.path = "";
-      this.state = "opaque path";
-    }
-  } else if (!this.stateOverride) {
-    this.buffer = "";
-    this.state = "no scheme";
-    this.pointer = -1;
-  } else {
-    return failure$1;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse no scheme"] = function parseNoScheme(c) {
-  if (this.base === null || hasAnOpaquePath(this.base) && c !== p$2("#")) {
-    var _this$validationError4;
-    (_this$validationError4 = this.validationErrors) === null || _this$validationError4 === void 0 || _this$validationError4.push("missing-scheme-non-relative-URL");
-    return failure$1;
-  } else if (hasAnOpaquePath(this.base) && c === p$2("#")) {
-    this.url.scheme = this.base.scheme;
-    this.url.path = this.base.path;
-    this.url.query = this.base.query;
-    this.url.fragment = "";
-    this.state = "fragment";
-  } else if (this.base.scheme === "file") {
-    this.state = "file";
-    --this.pointer;
-  } else {
-    this.state = "relative";
-    --this.pointer;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse special relative or authority"] = function parseSpecialRelativeOrAuthority(c) {
-  if (c === p$2("/") && this.input[this.pointer + 1] === p$2("/")) {
-    this.state = "special authority ignore slashes";
-    ++this.pointer;
-  } else {
-    var _this$validationError5;
-    (_this$validationError5 = this.validationErrors) === null || _this$validationError5 === void 0 || _this$validationError5.push("special-scheme-missing-following-solidus");
-    this.state = "relative";
-    --this.pointer;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse path or authority"] = function parsePathOrAuthority(c) {
-  if (c === p$2("/")) {
-    this.state = "authority";
-  } else {
-    this.state = "path";
-    --this.pointer;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse relative"] = function parseRelative(c) {
-  this.url.scheme = this.base.scheme;
-  if (c === p$2("/")) {
-    this.state = "relative slash";
-  } else if (isSpecial(this.url) && c === p$2("\\")) {
-    var _this$validationError6;
-    (_this$validationError6 = this.validationErrors) === null || _this$validationError6 === void 0 || _this$validationError6.push("invalid-reverse-solidus");
-    this.state = "relative slash";
-  } else {
-    this.url.username = this.base.username;
-    this.url.password = this.base.password;
-    this.url.host = this.base.host;
-    this.url.port = this.base.port;
-    this.url.path = this.base.path.slice();
-    this.url.query = this.base.query;
-    if (c === p$2("?")) {
-      this.url.query = "";
-      this.state = "query";
-    } else if (c === p$2("#")) {
-      this.url.fragment = "";
-      this.state = "fragment";
-    } else if (!isNaN(c)) {
-      this.url.query = null;
-      this.url.path.pop();
-      this.state = "path";
-      --this.pointer;
-    }
-  }
-  return true;
-};
-URLStateMachine.prototype["parse relative slash"] = function parseRelativeSlash(c) {
-  if (isSpecial(this.url) && (c === p$2("/") || c === p$2("\\"))) {
-    if (c === p$2("\\")) {
-      var _this$validationError7;
-      (_this$validationError7 = this.validationErrors) === null || _this$validationError7 === void 0 || _this$validationError7.push("invalid-reverse-solidus");
-    }
-    this.state = "special authority ignore slashes";
-  } else if (c === p$2("/")) {
-    this.state = "authority";
-  } else {
-    this.url.username = this.base.username;
-    this.url.password = this.base.password;
-    this.url.host = this.base.host;
-    this.url.port = this.base.port;
-    this.state = "path";
-    --this.pointer;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse special authority slashes"] = function parseSpecialAuthoritySlashes(c) {
-  if (c === p$2("/") && this.input[this.pointer + 1] === p$2("/")) {
-    this.state = "special authority ignore slashes";
-    ++this.pointer;
-  } else {
-    var _this$validationError8;
-    (_this$validationError8 = this.validationErrors) === null || _this$validationError8 === void 0 || _this$validationError8.push("special-scheme-missing-following-solidus");
-    this.state = "special authority ignore slashes";
-    --this.pointer;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse special authority ignore slashes"] = function parseSpecialAuthorityIgnoreSlashes(c) {
-  if (c !== p$2("/") && c !== p$2("\\")) {
-    this.state = "authority";
-    --this.pointer;
-  } else {
-    var _this$validationError9;
-    (_this$validationError9 = this.validationErrors) === null || _this$validationError9 === void 0 || _this$validationError9.push("special-scheme-missing-following-solidus");
-  }
-  return true;
-};
-URLStateMachine.prototype["parse authority"] = function parseAuthority(c, cStr) {
-  if (c === p$2("@")) {
-    var _this$validationError0;
-    (_this$validationError0 = this.validationErrors) === null || _this$validationError0 === void 0 || _this$validationError0.push("invalid-credentials");
-    if (this.atSignSeen) {
-      this.buffer = "%40".concat(this.buffer);
-    }
-    this.atSignSeen = true;
-
-    // careful, this iterates over the buffer's code points, independently of this.pointer
-    var _iterator2 = _createForOfIteratorHelper(this.buffer),
-      _step2;
-    try {
-      for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
-        var codePointStr = _step2.value;
-        var codePoint = codePointStr.codePointAt(0);
-        if (codePoint === p$2(":") && !this.passwordTokenSeen) {
-          this.passwordTokenSeen = true;
-          continue;
-        }
-        var encodedCodePoints = utf8PercentEncodeCodePoint$1(codePoint, isUserinfoPercentEncode$1);
-        if (this.passwordTokenSeen) {
-          this.url.password += encodedCodePoints;
+  var state = stateOverride || "scheme start";
+  var buffer = "";
+  var atSignSeen = false;
+  var insideBrackets = false;
+  var passwordTokenSeen = false;
+  for (var pointer = 0; pointer <= codePoints.length; ++pointer) {
+    var c = codePoints[pointer];
+    switch (state) {
+      case "scheme start":
+        if (infra$2.isASCIIAlpha(c)) {
+          buffer += String.fromCodePoint(c).toLowerCase();
+          state = "scheme";
+        } else if (!stateOverride) {
+          state = "no scheme";
+          --pointer;
         } else {
-          this.url.username += encodedCodePoints;
+          return null;
         }
-      }
-    } catch (err) {
-      _iterator2.e(err);
-    } finally {
-      _iterator2.f();
+        break;
+      case "scheme":
+        if (infra$2.isASCIIAlphanumeric(c) || c === p$2("+") || c === p$2("-") || c === p$2(".")) {
+          buffer += String.fromCodePoint(c).toLowerCase();
+        } else if (c === p$2(":")) {
+          if (stateOverride) {
+            if (isSpecial(url) && !isSpecialScheme$1(buffer)) {
+              return url;
+            }
+            if (!isSpecial(url) && isSpecialScheme$1(buffer)) {
+              return url;
+            }
+            if ((includesCredentials(url) || url.port !== null) && buffer === "file") {
+              return url;
+            }
+            if (url.scheme === "file" && url.host === "") {
+              return url;
+            }
+          }
+          url.scheme = buffer;
+          if (stateOverride) {
+            if (url.port === defaultPort$1(url.scheme)) {
+              url.port = null;
+            }
+            return url;
+          }
+          buffer = "";
+          if (url.scheme === "file") {
+            if (codePoints[pointer + 1] !== p$2("/") || codePoints[pointer + 2] !== p$2("/")) {
+              validationErrors === null || validationErrors === void 0 || validationErrors.push("special-scheme-missing-following-solidus");
+            }
+            state = "file";
+          } else if (isSpecial(url) && base !== null && base.scheme === url.scheme) {
+            state = "special relative or authority";
+          } else if (isSpecial(url)) {
+            state = "special authority slashes";
+          } else if (codePoints[pointer + 1] === p$2("/")) {
+            state = "path or authority";
+            ++pointer;
+          } else {
+            url.path = "";
+            state = "opaque path";
+          }
+        } else if (!stateOverride) {
+          buffer = "";
+          state = "no scheme";
+          pointer = -1;
+        } else {
+          return null;
+        }
+        break;
+      case "no scheme":
+        if (base === null || hasAnOpaquePath(base) && c !== p$2("#")) {
+          validationErrors === null || validationErrors === void 0 || validationErrors.push("missing-scheme-non-relative-URL");
+          return null;
+        } else if (hasAnOpaquePath(base) && c === p$2("#")) {
+          url.scheme = base.scheme;
+          url.path = base.path;
+          url.query = base.query;
+          url.fragment = "";
+          state = "fragment";
+        } else if (base.scheme === "file") {
+          state = "file";
+          --pointer;
+        } else {
+          state = "relative";
+          --pointer;
+        }
+        break;
+      case "special relative or authority":
+        if (c === p$2("/") && codePoints[pointer + 1] === p$2("/")) {
+          state = "special authority ignore slashes";
+          ++pointer;
+        } else {
+          validationErrors === null || validationErrors === void 0 || validationErrors.push("special-scheme-missing-following-solidus");
+          state = "relative";
+          --pointer;
+        }
+        break;
+      case "path or authority":
+        if (c === p$2("/")) {
+          state = "authority";
+        } else {
+          state = "path";
+          --pointer;
+        }
+        break;
+      case "relative":
+        url.scheme = base.scheme;
+        if (c === p$2("/")) {
+          state = "relative slash";
+        } else if (isSpecial(url) && c === p$2("\\")) {
+          validationErrors === null || validationErrors === void 0 || validationErrors.push("invalid-reverse-solidus");
+          state = "relative slash";
+        } else {
+          url.username = base.username;
+          url.password = base.password;
+          url.host = base.host;
+          url.port = base.port;
+          url.path = base.path.slice();
+          url.query = base.query;
+          if (c === p$2("?")) {
+            url.query = "";
+            state = "query";
+          } else if (c === p$2("#")) {
+            url.fragment = "";
+            state = "fragment";
+          } else if (c !== undefined) {
+            url.query = null;
+            url.path.pop();
+            state = "path";
+            --pointer;
+          }
+        }
+        break;
+      case "relative slash":
+        if (isSpecial(url) && (c === p$2("/") || c === p$2("\\"))) {
+          if (c === p$2("\\")) {
+            validationErrors === null || validationErrors === void 0 || validationErrors.push("invalid-reverse-solidus");
+          }
+          state = "special authority ignore slashes";
+        } else if (c === p$2("/")) {
+          state = "authority";
+        } else {
+          url.username = base.username;
+          url.password = base.password;
+          url.host = base.host;
+          url.port = base.port;
+          state = "path";
+          --pointer;
+        }
+        break;
+      case "special authority slashes":
+        if (c === p$2("/") && codePoints[pointer + 1] === p$2("/")) {
+          state = "special authority ignore slashes";
+          ++pointer;
+        } else {
+          validationErrors === null || validationErrors === void 0 || validationErrors.push("special-scheme-missing-following-solidus");
+          state = "special authority ignore slashes";
+          --pointer;
+        }
+        break;
+      case "special authority ignore slashes":
+        if (c !== p$2("/") && c !== p$2("\\")) {
+          state = "authority";
+          --pointer;
+        } else {
+          validationErrors === null || validationErrors === void 0 || validationErrors.push("special-scheme-missing-following-solidus");
+        }
+        break;
+      case "authority":
+        if (c === p$2("@")) {
+          validationErrors === null || validationErrors === void 0 || validationErrors.push("invalid-credentials");
+          if (atSignSeen) {
+            buffer = "%40".concat(buffer);
+          }
+          atSignSeen = true;
+
+          // Iterate over the buffer's code points independently of `pointer`.
+          var _iterator2 = _createForOfIteratorHelper(buffer),
+            _step2;
+          try {
+            for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+              var codePointStr = _step2.value;
+              var codePoint = codePointStr.codePointAt(0);
+              if (codePoint === p$2(":") && !passwordTokenSeen) {
+                passwordTokenSeen = true;
+                continue;
+              }
+              var encodedCodePoints = utf8PercentEncodeCodePoint$1(codePoint, isUserinfoPercentEncode$1);
+              if (passwordTokenSeen) {
+                url.password += encodedCodePoints;
+              } else {
+                url.username += encodedCodePoints;
+              }
+            }
+          } catch (err) {
+            _iterator2.e(err);
+          } finally {
+            _iterator2.f();
+          }
+          buffer = "";
+        } else if (c === undefined || c === p$2("/") || c === p$2("?") || c === p$2("#") || isSpecial(url) && c === p$2("\\")) {
+          if (atSignSeen && buffer === "") {
+            validationErrors === null || validationErrors === void 0 || validationErrors.push("host-missing");
+            return null;
+          }
+          pointer -= countSymbols(buffer) + 1;
+          buffer = "";
+          state = "host";
+        } else {
+          buffer += String.fromCodePoint(c);
+        }
+        break;
+      case "host":
+      case "hostname":
+        if (stateOverride && url.scheme === "file") {
+          --pointer;
+          state = "file host";
+        } else if (c === p$2(":") && !insideBrackets) {
+          if (buffer === "") {
+            validationErrors === null || validationErrors === void 0 || validationErrors.push("host-missing");
+            return null;
+          }
+          if (stateOverride === "hostname") {
+            return null;
+          }
+          var host = parseHost(buffer, validationErrors, isNotSpecial(url));
+          if (host === failure$1) {
+            return null;
+          }
+          url.host = host;
+          buffer = "";
+          state = "port";
+        } else if (c === undefined || c === p$2("/") || c === p$2("?") || c === p$2("#") || isSpecial(url) && c === p$2("\\")) {
+          --pointer;
+          if (isSpecial(url) && buffer === "") {
+            validationErrors === null || validationErrors === void 0 || validationErrors.push("host-missing");
+            return null;
+          } else if (stateOverride && buffer === "" && (includesCredentials(url) || url.port !== null)) {
+            return null;
+          }
+          var _host = parseHost(buffer, validationErrors, isNotSpecial(url));
+          if (_host === failure$1) {
+            return null;
+          }
+          url.host = _host;
+          buffer = "";
+          state = "path start";
+          if (stateOverride) {
+            return url;
+          }
+        } else {
+          if (c === p$2("[")) {
+            insideBrackets = true;
+          } else if (c === p$2("]")) {
+            insideBrackets = false;
+          }
+          buffer += String.fromCodePoint(c);
+        }
+        break;
+      case "port":
+        if (infra$2.isASCIIDigit(c)) {
+          buffer += String.fromCodePoint(c);
+        } else if (c === undefined || c === p$2("/") || c === p$2("?") || c === p$2("#") || isSpecial(url) && c === p$2("\\") || stateOverride) {
+          if (buffer !== "") {
+            var port = parseInt(buffer, 10);
+            if (port > Math.pow(2, 16) - 1) {
+              validationErrors === null || validationErrors === void 0 || validationErrors.push("port-out-of-range");
+              return null;
+            }
+            url.port = port === defaultPort$1(url.scheme) ? null : port;
+            buffer = "";
+            if (stateOverride) {
+              return url;
+            }
+          }
+          if (stateOverride) {
+            return null;
+          }
+          state = "path start";
+          --pointer;
+        } else {
+          validationErrors === null || validationErrors === void 0 || validationErrors.push("port-invalid");
+          return null;
+        }
+        break;
+      case "file":
+        url.scheme = "file";
+        url.host = "";
+        if (c === p$2("/") || c === p$2("\\")) {
+          if (c === p$2("\\")) {
+            validationErrors === null || validationErrors === void 0 || validationErrors.push("invalid-reverse-solidus");
+          }
+          state = "file slash";
+        } else if (base !== null && base.scheme === "file") {
+          url.host = base.host;
+          url.path = base.path.slice();
+          url.query = base.query;
+          if (c === p$2("?")) {
+            url.query = "";
+            state = "query";
+          } else if (c === p$2("#")) {
+            url.fragment = "";
+            state = "fragment";
+          } else if (c !== undefined) {
+            url.query = null;
+            if (!startsWithWindowsDriveLetter(codePoints, pointer)) {
+              shortenPath(url);
+            } else {
+              validationErrors === null || validationErrors === void 0 || validationErrors.push("file-invalid-Windows-drive-letter");
+              url.path = [];
+            }
+            state = "path";
+            --pointer;
+          }
+        } else {
+          state = "path";
+          --pointer;
+        }
+        break;
+      case "file slash":
+        if (c === p$2("/") || c === p$2("\\")) {
+          if (c === p$2("\\")) {
+            validationErrors === null || validationErrors === void 0 || validationErrors.push("invalid-reverse-solidus");
+          }
+          state = "file host";
+        } else {
+          if (base !== null && base.scheme === "file") {
+            if (!startsWithWindowsDriveLetter(codePoints, pointer) && isNormalizedWindowsDriveLetterString$1(base.path[0])) {
+              url.path.push(base.path[0]);
+            }
+            url.host = base.host;
+          }
+          state = "path";
+          --pointer;
+        }
+        break;
+      case "file host":
+        if (c === undefined || c === p$2("/") || c === p$2("\\") || c === p$2("?") || c === p$2("#")) {
+          --pointer;
+          if (!stateOverride && isWindowsDriveLetterString$1(buffer)) {
+            validationErrors === null || validationErrors === void 0 || validationErrors.push("file-invalid-Windows-drive-letter-host");
+            state = "path";
+          } else if (buffer === "") {
+            url.host = "";
+            if (stateOverride) {
+              return url;
+            }
+            state = "path start";
+          } else {
+            var _host2 = parseHost(buffer, validationErrors, isNotSpecial(url));
+            if (_host2 === failure$1) {
+              return null;
+            }
+            if (_host2 === "localhost") {
+              _host2 = "";
+            }
+            url.host = _host2;
+            if (stateOverride) {
+              return url;
+            }
+            buffer = "";
+            state = "path start";
+          }
+        } else {
+          buffer += String.fromCodePoint(c);
+        }
+        break;
+      case "path start":
+        if (isSpecial(url)) {
+          if (c === p$2("\\")) {
+            validationErrors === null || validationErrors === void 0 || validationErrors.push("invalid-reverse-solidus");
+          }
+          state = "path";
+          if (c !== p$2("/") && c !== p$2("\\")) {
+            --pointer;
+          }
+        } else if (!stateOverride && c === p$2("?")) {
+          url.query = "";
+          state = "query";
+        } else if (!stateOverride && c === p$2("#")) {
+          url.fragment = "";
+          state = "fragment";
+        } else if (c !== undefined) {
+          state = "path";
+          if (c !== p$2("/")) {
+            --pointer;
+          }
+        } else if (stateOverride && url.host === null) {
+          url.path.push("");
+        }
+        break;
+      case "path":
+        if (c === undefined || c === p$2("/") || isSpecial(url) && c === p$2("\\") || !stateOverride && (c === p$2("?") || c === p$2("#"))) {
+          if (isSpecial(url) && c === p$2("\\")) {
+            validationErrors === null || validationErrors === void 0 || validationErrors.push("invalid-reverse-solidus");
+          }
+          if (isDoubleDot(buffer)) {
+            shortenPath(url);
+            if (c !== p$2("/") && !(isSpecial(url) && c === p$2("\\"))) {
+              url.path.push("");
+            }
+          } else if (isSingleDot(buffer) && c !== p$2("/") && !(isSpecial(url) && c === p$2("\\"))) {
+            url.path.push("");
+          } else if (!isSingleDot(buffer)) {
+            if (url.scheme === "file" && url.path.length === 0 && isWindowsDriveLetterString$1(buffer)) {
+              buffer = "".concat(buffer[0], ":");
+            }
+            url.path.push(buffer);
+          }
+          buffer = "";
+          if (c === p$2("?")) {
+            url.query = "";
+            state = "query";
+          }
+          if (c === p$2("#")) {
+            url.fragment = "";
+            state = "fragment";
+          }
+        } else {
+          validateURLUnit(codePoints, pointer, validationErrors);
+          buffer += utf8PercentEncodeCodePoint$1(c, isPathPercentEncode$1);
+        }
+        break;
+      case "opaque path":
+        if (c === p$2("?")) {
+          url.query = "";
+          state = "query";
+        } else if (c === p$2("#")) {
+          url.fragment = "";
+          state = "fragment";
+        } else if (c === p$2(" ")) {
+          validationErrors === null || validationErrors === void 0 || validationErrors.push("invalid-URL-unit");
+          var remaining = codePoints[pointer + 1];
+          if (remaining === p$2("?") || remaining === p$2("#")) {
+            url.path += "%20";
+          } else {
+            url.path += " ";
+          }
+        } else if (c !== undefined) {
+          validateURLUnit(codePoints, pointer, validationErrors);
+          url.path += utf8PercentEncodeCodePoint$1(c, isC0ControlPercentEncode$1);
+        }
+        break;
+      case "query":
+        if (!isSpecial(url) || url.scheme === "ws" || url.scheme === "wss") {
+          encoding = "utf-8";
+        }
+        if (!stateOverride && c === p$2("#") || c === undefined) {
+          var percentEncodeSet = isSpecial(url) ? extraSpecialQueryPercentEncodeChars$1 : extraQueryPercentEncodeChars$1;
+          url.query += percentEncodeAfterEncoding(encoding, buffer, percentEncodeSet);
+          buffer = "";
+          if (c === p$2("#")) {
+            url.fragment = "";
+            state = "fragment";
+          }
+        } else if (c !== undefined) {
+          validateURLUnit(codePoints, pointer, validationErrors);
+          buffer += String.fromCodePoint(c);
+        }
+        break;
+      case "fragment":
+        if (c !== undefined) {
+          validateURLUnit(codePoints, pointer, validationErrors);
+          url.fragment += utf8PercentEncodeCodePoint$1(c, isFragmentPercentEncode$1);
+        }
+        break;
+      default:
+        throw new TypeError("Unknown URL parser state: ".concat(state));
     }
-    this.buffer = "";
-  } else if (isNaN(c) || c === p$2("/") || c === p$2("?") || c === p$2("#") || isSpecial(this.url) && c === p$2("\\")) {
-    if (this.atSignSeen && this.buffer === "") {
-      var _this$validationError1;
-      (_this$validationError1 = this.validationErrors) === null || _this$validationError1 === void 0 || _this$validationError1.push("host-missing");
-      return failure$1;
-    }
-    this.pointer -= countSymbols(this.buffer) + 1;
-    this.buffer = "";
-    this.state = "host";
-  } else {
-    this.buffer += cStr;
   }
-  return true;
-};
-URLStateMachine.prototype["parse hostname"] = URLStateMachine.prototype["parse host"] = function parseHostName(c, cStr) {
-  if (this.stateOverride && this.url.scheme === "file") {
-    --this.pointer;
-    this.state = "file host";
-  } else if (c === p$2(":") && !this.insideBrackets) {
-    if (this.buffer === "") {
-      var _this$validationError10;
-      (_this$validationError10 = this.validationErrors) === null || _this$validationError10 === void 0 || _this$validationError10.push("host-missing");
-      return failure$1;
-    }
-    if (this.stateOverride === "hostname") {
-      return failure$1;
-    }
-    var host = parseHost(this.buffer, this.validationErrors, isNotSpecial(this.url));
-    if (host === failure$1) {
-      return failure$1;
-    }
-    this.url.host = host;
-    this.buffer = "";
-    this.state = "port";
-  } else if (isNaN(c) || c === p$2("/") || c === p$2("?") || c === p$2("#") || isSpecial(this.url) && c === p$2("\\")) {
-    --this.pointer;
-    if (isSpecial(this.url) && this.buffer === "") {
-      var _this$validationError11;
-      (_this$validationError11 = this.validationErrors) === null || _this$validationError11 === void 0 || _this$validationError11.push("host-missing");
-      return failure$1;
-    } else if (this.stateOverride && this.buffer === "" && (includesCredentials(this.url) || this.url.port !== null)) {
-      return failure$1;
-    }
-    var _host = parseHost(this.buffer, this.validationErrors, isNotSpecial(this.url));
-    if (_host === failure$1) {
-      return failure$1;
-    }
-    this.url.host = _host;
-    this.buffer = "";
-    this.state = "path start";
-    if (this.stateOverride) {
-      return false;
-    }
-  } else {
-    if (c === p$2("[")) {
-      this.insideBrackets = true;
-    } else if (c === p$2("]")) {
-      this.insideBrackets = false;
-    }
-    this.buffer += cStr;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse port"] = function parsePort(c, cStr) {
-  if (infra$2.isASCIIDigit(c)) {
-    this.buffer += cStr;
-  } else if (isNaN(c) || c === p$2("/") || c === p$2("?") || c === p$2("#") || isSpecial(this.url) && c === p$2("\\") || this.stateOverride) {
-    if (this.buffer !== "") {
-      var port = parseInt(this.buffer, 10);
-      if (port > Math.pow(2, 16) - 1) {
-        var _this$validationError12;
-        (_this$validationError12 = this.validationErrors) === null || _this$validationError12 === void 0 || _this$validationError12.push("port-out-of-range");
-        return failure$1;
-      }
-      this.url.port = port === defaultPort$1(this.url.scheme) ? null : port;
-      this.buffer = "";
-      if (this.stateOverride) {
-        return false;
-      }
-    }
-    if (this.stateOverride) {
-      return failure$1;
-    }
-    this.state = "path start";
-    --this.pointer;
-  } else {
-    var _this$validationError13;
-    (_this$validationError13 = this.validationErrors) === null || _this$validationError13 === void 0 || _this$validationError13.push("port-invalid");
-    return failure$1;
-  }
-  return true;
-};
-var fileOtherwiseCodePoints = new Set([p$2("/"), p$2("\\"), p$2("?"), p$2("#")]);
-function startsWithWindowsDriveLetter(input, pointer) {
-  var length = input.length - pointer;
-  return length >= 2 && isWindowsDriveLetterCodePoints$1(input[pointer], input[pointer + 1]) && (length === 2 || fileOtherwiseCodePoints.has(input[pointer + 2]));
+  return url;
 }
-URLStateMachine.prototype["parse file"] = function parseFile(c) {
-  this.url.scheme = "file";
-  this.url.host = "";
-  if (c === p$2("/") || c === p$2("\\")) {
-    if (c === p$2("\\")) {
-      var _this$validationError14;
-      (_this$validationError14 = this.validationErrors) === null || _this$validationError14 === void 0 || _this$validationError14.push("invalid-reverse-solidus");
-    }
-    this.state = "file slash";
-  } else if (this.base !== null && this.base.scheme === "file") {
-    this.url.host = this.base.host;
-    this.url.path = this.base.path.slice();
-    this.url.query = this.base.query;
-    if (c === p$2("?")) {
-      this.url.query = "";
-      this.state = "query";
-    } else if (c === p$2("#")) {
-      this.url.fragment = "";
-      this.state = "fragment";
-    } else if (!isNaN(c)) {
-      this.url.query = null;
-      if (!startsWithWindowsDriveLetter(this.input, this.pointer)) {
-        shortenPath(this.url);
-      } else {
-        var _this$validationError15;
-        (_this$validationError15 = this.validationErrors) === null || _this$validationError15 === void 0 || _this$validationError15.push("file-invalid-Windows-drive-letter");
-        this.url.path = [];
-      }
-      this.state = "path";
-      --this.pointer;
-    }
-  } else {
-    this.state = "path";
-    --this.pointer;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse file slash"] = function parseFileSlash(c) {
-  if (c === p$2("/") || c === p$2("\\")) {
-    if (c === p$2("\\")) {
-      var _this$validationError16;
-      (_this$validationError16 = this.validationErrors) === null || _this$validationError16 === void 0 || _this$validationError16.push("invalid-reverse-solidus");
-    }
-    this.state = "file host";
-  } else {
-    if (this.base !== null && this.base.scheme === "file") {
-      if (!startsWithWindowsDriveLetter(this.input, this.pointer) && isNormalizedWindowsDriveLetterString$1(this.base.path[0])) {
-        this.url.path.push(this.base.path[0]);
-      }
-      this.url.host = this.base.host;
-    }
-    this.state = "path";
-    --this.pointer;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse file host"] = function parseFileHost(c, cStr) {
-  if (isNaN(c) || c === p$2("/") || c === p$2("\\") || c === p$2("?") || c === p$2("#")) {
-    --this.pointer;
-    if (!this.stateOverride && isWindowsDriveLetterString$1(this.buffer)) {
-      var _this$validationError17;
-      (_this$validationError17 = this.validationErrors) === null || _this$validationError17 === void 0 || _this$validationError17.push("file-invalid-Windows-drive-letter-host");
-      this.state = "path";
-    } else if (this.buffer === "") {
-      this.url.host = "";
-      if (this.stateOverride) {
-        return false;
-      }
-      this.state = "path start";
-    } else {
-      var host = parseHost(this.buffer, this.validationErrors, isNotSpecial(this.url));
-      if (host === failure$1) {
-        return failure$1;
-      }
-      if (host === "localhost") {
-        host = "";
-      }
-      this.url.host = host;
-      if (this.stateOverride) {
-        return false;
-      }
-      this.buffer = "";
-      this.state = "path start";
-    }
-  } else {
-    this.buffer += cStr;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse path start"] = function parsePathStart(c) {
-  if (isSpecial(this.url)) {
-    if (c === p$2("\\")) {
-      var _this$validationError18;
-      (_this$validationError18 = this.validationErrors) === null || _this$validationError18 === void 0 || _this$validationError18.push("invalid-reverse-solidus");
-    }
-    this.state = "path";
-    if (c !== p$2("/") && c !== p$2("\\")) {
-      --this.pointer;
-    }
-  } else if (!this.stateOverride && c === p$2("?")) {
-    this.url.query = "";
-    this.state = "query";
-  } else if (!this.stateOverride && c === p$2("#")) {
-    this.url.fragment = "";
-    this.state = "fragment";
-  } else if (c !== undefined) {
-    this.state = "path";
-    if (c !== p$2("/")) {
-      --this.pointer;
-    }
-  } else if (this.stateOverride && this.url.host === null) {
-    this.url.path.push("");
-  }
-  return true;
-};
-URLStateMachine.prototype["parse path"] = function parsePath(c) {
-  if (isNaN(c) || c === p$2("/") || isSpecial(this.url) && c === p$2("\\") || !this.stateOverride && (c === p$2("?") || c === p$2("#"))) {
-    if (isSpecial(this.url) && c === p$2("\\")) {
-      var _this$validationError19;
-      (_this$validationError19 = this.validationErrors) === null || _this$validationError19 === void 0 || _this$validationError19.push("invalid-reverse-solidus");
-    }
-    if (isDoubleDot(this.buffer)) {
-      shortenPath(this.url);
-      if (c !== p$2("/") && !(isSpecial(this.url) && c === p$2("\\"))) {
-        this.url.path.push("");
-      }
-    } else if (isSingleDot(this.buffer) && c !== p$2("/") && !(isSpecial(this.url) && c === p$2("\\"))) {
-      this.url.path.push("");
-    } else if (!isSingleDot(this.buffer)) {
-      if (this.url.scheme === "file" && this.url.path.length === 0 && isWindowsDriveLetterString$1(this.buffer)) {
-        this.buffer = "".concat(this.buffer[0], ":");
-      }
-      this.url.path.push(this.buffer);
-    }
-    this.buffer = "";
-    if (c === p$2("?")) {
-      this.url.query = "";
-      this.state = "query";
-    }
-    if (c === p$2("#")) {
-      this.url.fragment = "";
-      this.state = "fragment";
-    }
-  } else {
-    this.validateURLUnit(c);
-    this.buffer += utf8PercentEncodeCodePoint$1(c, isPathPercentEncode$1);
-  }
-  return true;
-};
-URLStateMachine.prototype["parse opaque path"] = function parseOpaquePath(c) {
-  if (c === p$2("?")) {
-    this.url.query = "";
-    this.state = "query";
-  } else if (c === p$2("#")) {
-    this.url.fragment = "";
-    this.state = "fragment";
-  } else if (c === p$2(" ")) {
-    var _this$validationError20;
-    (_this$validationError20 = this.validationErrors) === null || _this$validationError20 === void 0 || _this$validationError20.push("invalid-URL-unit");
-    var remaining = this.input[this.pointer + 1];
-    if (remaining === p$2("?") || remaining === p$2("#")) {
-      this.url.path += "%20";
-    } else {
-      this.url.path += " ";
-    }
-  } else if (!isNaN(c)) {
-    this.validateURLUnit(c);
-    this.url.path += utf8PercentEncodeCodePoint$1(c, isC0ControlPercentEncode$1);
-  }
-  return true;
-};
-URLStateMachine.prototype["parse query"] = function parseQuery(c, cStr) {
-  if (!isSpecial(this.url) || this.url.scheme === "ws" || this.url.scheme === "wss") {
-    this.encoding = "utf-8";
-  }
-  if (!this.stateOverride && c === p$2("#") || isNaN(c)) {
-    var percentEncodeSet = isSpecial(this.url) ? extraSpecialQueryPercentEncodeChars$1 : extraQueryPercentEncodeChars$1;
-    this.url.query += percentEncodeAfterEncoding(this.encoding, this.buffer, percentEncodeSet);
-    this.buffer = "";
-    if (c === p$2("#")) {
-      this.url.fragment = "";
-      this.state = "fragment";
-    }
-  } else if (!isNaN(c)) {
-    this.validateURLUnit(c);
-    this.buffer += cStr;
-  }
-  return true;
-};
-URLStateMachine.prototype["parse fragment"] = function parseFragment(c) {
-  if (!isNaN(c)) {
-    this.validateURLUnit(c);
-    this.url.fragment += utf8PercentEncodeCodePoint$1(c, isFragmentPercentEncode$1);
-  }
-  return true;
-};
 function serializeURL(url, excludeFragment) {
   var output = "".concat(url.scheme, ":");
   if (url.host !== null) {
@@ -2519,15 +2275,6 @@ module.exports.serializeURLOrigin = function (url) {
       return "null";
   }
 };
-function basicURLParse(input) {
-  var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-  var validationErrors = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
-  var usm = new URLStateMachine(input, options.baseURL, options.encoding, options.url, options.stateOverride, validationErrors);
-  if (usm.failure) {
-    return null;
-  }
-  return usm.url;
-}
 module.exports.basicURLParse = function (input) {
   var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
   return basicURLParse(input, options);
@@ -2617,25 +2364,25 @@ function percentDecodeString(input) {
 
 // https://url.spec.whatwg.org/#c0-control-percent-encode-set
 function isC0ControlPercentEncode(c) {
-  return c <= 0x1F || c > 0x7E;
+  return c <= 0x1f || c > 0x7e;
 }
 
 // https://url.spec.whatwg.org/#fragment-percent-encode-set
-var extraFragmentPercentEncodeSet = new Set([p$1(" "), p$1("\""), p$1("<"), p$1(">"), p$1("`")]);
+var extraFragmentPercentEncodeSet = new Set([p$1(" "), p$1('"'), p$1("<"), p$1(">"), p$1("`")]);
 function isFragmentPercentEncode(c) {
   return isC0ControlPercentEncode(c) || extraFragmentPercentEncodeSet.has(c);
 }
 
 // https://url.spec.whatwg.org/#query-percent-encode-set
-var extraQueryPercentEncodeSet = new Set([p$1(" "), p$1("\""), p$1("#"), p$1("<"), p$1(">")]);
-var extraQueryPercentEncodeChars = String.fromCodePoint.apply(String, _toConsumableArray(_toConsumableArray(extraQueryPercentEncodeSet).sort()));
+var extraQueryPercentEncodeSet = new Set([p$1(" "), p$1('"'), p$1("#"), p$1("<"), p$1(">")]);
+var extraQueryPercentEncodeChars = _callSpread(String.fromCodePoint, String, _toConsumableArray(_toConsumableArray(extraQueryPercentEncodeSet).sort()));
 function isQueryPercentEncode(c) {
   return isC0ControlPercentEncode(c) || extraQueryPercentEncodeSet.has(c);
 }
 
 // https://url.spec.whatwg.org/#special-query-percent-encode-set
 var extraSpecialQueryPercentEncodeSet = new Set([].concat(_toConsumableArray(extraQueryPercentEncodeSet), [p$1("'")]));
-var extraSpecialQueryPercentEncodeChars = String.fromCodePoint.apply(String, _toConsumableArray(_toConsumableArray(extraSpecialQueryPercentEncodeSet).sort()));
+var extraSpecialQueryPercentEncodeChars = _callSpread(String.fromCodePoint, String, _toConsumableArray(_toConsumableArray(extraSpecialQueryPercentEncodeSet).sort()));
 function isSpecialQueryPercentEncode(c) {
   return isC0ControlPercentEncode(c) || extraSpecialQueryPercentEncodeSet.has(c);
 }
@@ -2752,7 +2499,7 @@ function requireInfra () {
 	  return c >= 0x30 && c <= 0x39;
 	}
 	function isASCIIAlpha(c) {
-	  return c >= 0x41 && c <= 0x5A || c >= 0x61 && c <= 0x7A;
+	  return c >= 0x41 && c <= 0x5a || c >= 0x61 && c <= 0x7a;
 	}
 	function isASCIIAlphanumeric(c) {
 	  return isASCIIAlpha(c) || isASCIIDigit(c);
@@ -2764,7 +2511,7 @@ function requireInfra () {
 	  return !/(?:[\x80-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])/.test(string);
 	}
 	function isNoncharacter(c) {
-	  return c >= 0xFDD0 && c <= 0xFDEF || (c & 0xFFFE) === 0xFFFE;
+	  return c >= 0xfdd0 && c <= 0xfdef || (c & 0xfffe) === 0xfffe;
 	}
 	infra$1 = {
 	  isASCIIDigit: isASCIIDigit,
@@ -2785,9 +2532,9 @@ function p(_char) {
 var failure = Symbol("failure");
 var specialSchemes = new Map([["ftp", 21], ["file", null], ["http", 80], ["https", 443], ["ws", 80], ["wss", 443]]);
 var urlCodePoints = new Set([p("!"), p("$"), p("&"), p("'"), p("("), p(")"), p("*"), p("+"), p(","), p("-"), p("."), p("/"), p(":"), p(";"), p("="), p("?"), p("@"), p("_"), p("~")]);
-var forbiddenHostCodePoints = new Set([0x00, 0x09, 0x0A, 0x0D, 0x20, p("#"), p("/"), p(":"), p("<"), p(">"), p("?"), p("@"), p("["), p("\\"), p("]"), p("^"), p("|")]);
+var forbiddenHostCodePoints = new Set([0x00, 0x09, 0x0a, 0x0d, 0x20, p("#"), p("/"), p(":"), p("<"), p(">"), p("?"), p("@"), p("["), p("\\"), p("]"), p("^"), p("|")]);
 function isURLCodePoint(c) {
-  return infra.isASCIIAlphanumeric(c) || urlCodePoints.has(c) || c >= 0xA0 && c <= 0x10FFFD && (c < 0xD800 || c > 0xDFFF) && !infra.isNoncharacter(c);
+  return infra.isASCIIAlphanumeric(c) || urlCodePoints.has(c) || c >= 0xa0 && c <= 0x10fffd && (c < 0xd800 || c > 0xdfff) && !infra.isNoncharacter(c);
 }
 function isInvalidURLCodePoint(c) {
   return !isURLCodePoint(c) && c !== p("%");
@@ -2806,7 +2553,7 @@ function containsForbiddenHostCodePoint(string) {
 function containsForbiddenDomainCodePoint(string) {
   return _toConsumableArray(string).some(function (c) {
     var cp = c.codePointAt(0);
-    return forbiddenHostCodePoints.has(cp) || cp >= 0x00 && cp <= 0x1F || cp === p("%") || cp === 0x7F;
+    return forbiddenHostCodePoints.has(cp) || cp >= 0x00 && cp <= 0x1f || cp === p("%") || cp === 0x7f;
   });
 }
 function domainParserToASCII(domain, beStrict) {
@@ -3244,7 +2991,7 @@ function requireUrlStringValidator () {
 	    }
 	  }
 	  var value = parseInt(input, 16);
-	  return value <= 0xFFFF && (input.length === 1 || input[0] !== "0");
+	  return value <= 0xffff && (input.length === 1 || input[0] !== "0");
 	}
 	function isValidOpaqueHostString(input) {
 	  return isValidBracketedIPv6AddressString(input) || input !== "" && isValidURLUnits(input, forbiddenHostCodePoints);
@@ -3296,7 +3043,7 @@ function requireUrlStringValidator () {
 	    if (!isURLCodePoint(codePoint) || excludedCodePoints.has(codePoint)) {
 	      return false;
 	    }
-	    i += codePoint > 0xFFFF ? 2 : 1;
+	    i += codePoint > 0xffff ? 2 : 1;
 	  }
 	  return true;
 	}
@@ -3475,11 +3222,12 @@ var SyncFile = /*#__PURE__*/function (_File) {
 // @ts-nocheck -- jsdom has no types for the file we need
 /* globals location, XMLHttpRequest -- Polyfills */
 
-var require$1 = node_module.createRequire((typeof document === 'undefined' ? require('u' + 'rl').pathToFileURL(__filename).href : (_documentCurrentScript && _documentCurrentScript.tagName.toUpperCase() === 'SCRIPT' && _documentCurrentScript.src || new URL('index.cjs', document.baseURI).href)));
-var _require = require$1('jsdom/lib/generated/idl/utils.js'),
+var require$1 = node_module.createRequire((_isNode ? require('u' + 'rl').pathToFileURL(__filename).href : (_documentCurrentScript && _documentCurrentScript.tagName.toUpperCase() === 'SCRIPT' && _documentCurrentScript.src || new URL('index.cjs', document.baseURI).href)));
+var _require = require$1('jsdom/lib/generated/idl/webidl2js-internals.js'),
   implForWrapper = _require.implForWrapper;
-var serializeURLOrigin = whatwgURL.serializeURLOrigin,
-  parseURL = whatwgURL.parseURL;
+var _whatwgURL = whatwgURL,
+  serializeURLOrigin = _whatwgURL.serializeURLOrigin,
+  parseURL = _whatwgURL.parseURL;
 
 /**
  * @type {{[key: string]: Blob}}
@@ -4893,21 +4641,21 @@ var GPUPipelineError = /*#__PURE__*/function (_DOMException) {
 
 // @ts-nocheck -- Uses `Buffer`, which has no types without `@types/node`
 /**
- * Builds Node `canvas`-backed `ImageBitmap`, `OffscreenCanvas`, and
+ * Builds Node `@napi-rs/canvas`-backed `ImageBitmap`, `OffscreenCanvas`, and
  *   `createImageBitmap` polyfills.
  *
- * The `canvas` package (https://github.com/Automattic/node-canvas) is a
+ * The `@napi-rs/canvas` package (https://github.com/Brooooooklyn/canvas) is a
  *   native module, so rather than this file depending on it directly (and
  *   forcing that dependency -- or a specific version of it -- onto every
- *   consumer of these polyfills), the caller supplies its own `canvas`
+ *   consumer of these polyfills), the caller supplies its own `@napi-rs/canvas`
  *   module instance here.
  * @param {{
- *   Image: new () => import('canvas').Image,
+ *   Image: new () => import('@napi-rs/canvas').Image,
  *   Canvas: new (
  *     width: number, height: number
- *   ) => import('canvas').Canvas
- * }} canvasModule The `canvas` package (or an equivalent), as imported
- *   by the caller, e.g., `import * as canvas from 'canvas';`.
+ *   ) => import('@napi-rs/canvas').Canvas
+ * }} canvasModule The `@napi-rs/canvas` package (or an equivalent), as imported
+ *   by the caller, e.g., `import * as canvas from '@napi-rs/canvas';`.
  * @returns {{
  *   ImageBitmap: ReturnType<typeof buildImageBitmap>,
  *   OffscreenCanvas: ReturnType<typeof buildOffscreenCanvas>,
@@ -4922,7 +4670,7 @@ function buildCanvasPolyfills(canvasModule) {
 
   /**
    * Loads a source directly into an `ImageBitmap` instance (rather than a
-   *   plain `canvas.Image`) so the result stays a real, drawable node-canvas
+   *   plain `canvas.Image`) so the result stays a real, drawable canvas
    *   image -- a plain object merely duck-typing `ImageBitmap`'s shape is
    *   rejected by jsdom's `CanvasRenderingContext2D#drawImage` ("Image or
    *   Canvas expected").
@@ -4933,7 +4681,7 @@ function buildCanvasPolyfills(canvasModule) {
   var loadAsImageBitmap = function loadAsImageBitmap(src) {
     return new Promise(function (resolve, reject) {
       var bitmap = new ImageBitmap();
-      // node-canvas's `Image` is not a DOM `EventTarget`, so it has no
+      // The canvas `Image` is not a DOM `EventTarget`, so it has no
       //   `addEventListener` -- only the classic `onload`/`onerror`
       //   callback properties.
       // eslint-disable-next-line unicorn/prefer-add-event-listener -- N/A
@@ -4986,10 +4734,10 @@ function buildCanvasPolyfills(canvasModule) {
               _context.n = 7;
               break;
             }
-            canvasLike = /** @type {{toBuffer: () => Buffer}} */
+            canvasLike = /** @type {{toBuffer: (mime: string) => Buffer}} */
             source;
             _context.n = 6;
-            return loadAsImageBitmap(canvasLike.toBuffer());
+            return loadAsImageBitmap(canvasLike.toBuffer('image/png'));
           case 6:
             return _context.a(2, _context.v);
           case 7:
@@ -5023,8 +4771,8 @@ function buildCanvasPolyfills(canvasModule) {
     Constructor-type-returning-object-literal not parseable by jsdoc's
     type parser, though valid TypeScript */
 /**
- * @param {{Image: new () => import('canvas').Image}} canvasModule
- * @returns {new () => import('canvas').Image & {
+ * @param {{Image: new () => import('@napi-rs/canvas').Image}} canvasModule
+ * @returns {new () => import('@napi-rs/canvas').Image & {
  *   [Symbol.toStringTag]: string,
  *   close: () => void
  * }}
@@ -5069,7 +4817,7 @@ function buildImageBitmap(canvasModule) {
  * @param {{
  *   Canvas: new (
  *     width: number, height: number
- *   ) => import('canvas').Canvas
+ *   ) => import('@napi-rs/canvas').Canvas
  * }} canvasModule
  * @param {ReturnType<typeof buildImageBitmap>} ImageBitmap
  * @returns {new (width: number, height: number) => {
@@ -5078,8 +4826,8 @@ function buildImageBitmap(canvasModule) {
  *   height: number,
  *   getContext: (
  *     contextType: "2d"|"3d",
- *     contextAttributes?: import('canvas').NodeCanvasRenderingContext2DSettings
- *   ) => import('canvas').CanvasRenderingContext2D,
+ *     contextAttributes?: CanvasRenderingContext2DSettings
+ *   ) => import('@napi-rs/canvas').SKRSContext2D,
  *   transferToImageBitmap: () => InstanceType<typeof ImageBitmap>,
  *   convertToBlob: (options?: {type?: string}) => Promise<Blob>
  * }}
@@ -5097,7 +4845,7 @@ function buildOffscreenCanvas(canvasModule, ImageBitmap) {
     function OffscreenCanvas(width, height) {
       _classCallCheck(this, OffscreenCanvas);
       _defineProperty(this, Symbol.toStringTag, 'OffscreenCanvas');
-      // Use node-canvas's headless Canvas instance
+      // Use the canvas package's headless Canvas instance
       this._canvas = new canvasModule.Canvas(width, height);
     }
 
@@ -5132,9 +4880,9 @@ function buildOffscreenCanvas(canvasModule, ImageBitmap) {
       // Mirror the standard getContext interface
       /**
        * @param {"2d"|"3d"} contextType
-       * @param {import('canvas').
+       * @param {import('@napi-rs/canvas').
        *   NodeCanvasRenderingContext2DSettings} [contextAttributes]
-       * @returns {import('canvas').CanvasRenderingContext2D}
+       * @returns {import('@napi-rs/canvas').SKRSContext2D}
        */
     }, {
       key: "getContext",
@@ -5155,7 +4903,7 @@ function buildOffscreenCanvas(canvasModule, ImageBitmap) {
 
         // Convert the current canvas state to a synchronous buffer snapshot
         // and feed it directly to the ImageBitmap's source
-        bitmap.src = this._canvas.toBuffer();
+        bitmap.src = this._canvas.toBuffer('image/png');
 
         // Mirror the explicit width/height dimensions
         bitmap.width = this.width;
@@ -5171,25 +4919,15 @@ function buildOffscreenCanvas(canvasModule, ImageBitmap) {
     }, {
       key: "convertToBlob",
       value: function convertToBlob(options) {
-        var _this2 = this;
-        // eslint-disable-next-line promise/avoid-new -- Own API
-        return new Promise(function (resolve, reject) {
-          // eslint-disable-next-line @stylistic/max-len -- Long
-          // eslint-disable-next-line promise/prefer-await-to-callbacks -- Own API
-          _this2._canvas.toBuffer(function (err, buffer) {
-            if (err) {
-              reject(err);
-              return;
-            }
-            resolve(
-            // eslint-disable-next-line @stylistic/max-len -- Long
-            // eslint-disable-next-line jsdoc/ts-ban-ts-comment -- TS6/7
-            // @ts-ignore Ok
-            new Blob([buffer], {
-              type: (options === null || options === void 0 ? void 0 : options.type) || 'image/png'
-            }));
-          });
-        });
+        var type = (options === null || options === void 0 ? void 0 : options.type) || 'image/png';
+        // Synchronous `toBuffer(mime)` avoids
+        //   node-canvas's callback form
+        var buffer = this._canvas.toBuffer(type === 'image/jpeg' ? 'image/jpeg' : 'image/png');
+        // eslint-disable-next-line jsdoc/ts-ban-ts-comment -- TS6/7
+        // @ts-ignore Ok
+        return Promise.resolve(new Blob([buffer], {
+          type: type
+        }));
       }
     }]);
   }();
@@ -5286,16 +5024,6 @@ function buildWebgpu(_ref) {
     globals = _ref.globals;
   // Mix in WebGPU globals globally if required
   Object.assign(globalThis, globals);
-  Object.defineProperty(globalThis.GPUCompilationMessage.prototype, Symbol.toStringTag, {
-    get: function get() {
-      return 'GPUCompilationMessage';
-    }
-  });
-  Object.defineProperty(globalThis.GPUCompilationInfo.prototype, Symbol.toStringTag, {
-    get: function get() {
-      return 'GPUCompilationInfo';
-    }
-  });
 
   // Initialize the native GPU instance
   if (typeof navigator !== 'undefined' && !navigator.gpu) {

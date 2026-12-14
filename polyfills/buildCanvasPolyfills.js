@@ -1,20 +1,20 @@
 // @ts-nocheck -- Uses `Buffer`, which has no types without `@types/node`
 /**
- * Builds Node `canvas`-backed `ImageBitmap`, `OffscreenCanvas`, and
+ * Builds Node `@napi-rs/canvas`-backed `ImageBitmap`, `OffscreenCanvas`, and
  *   `createImageBitmap` polyfills.
  *
- * The `canvas` package (https://github.com/Automattic/node-canvas) is a
+ * The `@napi-rs/canvas` package (https://github.com/Brooooooklyn/canvas) is a
  *   native module, so rather than this file depending on it directly (and
  *   forcing that dependency -- or a specific version of it -- onto every
- *   consumer of these polyfills), the caller supplies its own `canvas`
+ *   consumer of these polyfills), the caller supplies its own `@napi-rs/canvas`
  *   module instance here.
  * @param {{
- *   Image: new () => import('canvas').Image,
+ *   Image: new () => import('@napi-rs/canvas').Image,
  *   Canvas: new (
  *     width: number, height: number
- *   ) => import('canvas').Canvas
- * }} canvasModule The `canvas` package (or an equivalent), as imported
- *   by the caller, e.g., `import * as canvas from 'canvas';`.
+ *   ) => import('@napi-rs/canvas').Canvas
+ * }} canvasModule The `@napi-rs/canvas` package (or an equivalent), as imported
+ *   by the caller, e.g., `import * as canvas from '@napi-rs/canvas';`.
  * @returns {{
  *   ImageBitmap: ReturnType<typeof buildImageBitmap>,
  *   OffscreenCanvas: ReturnType<typeof buildOffscreenCanvas>,
@@ -29,7 +29,7 @@ function buildCanvasPolyfills (canvasModule) {
 
     /**
      * Loads a source directly into an `ImageBitmap` instance (rather than a
-     *   plain `canvas.Image`) so the result stays a real, drawable node-canvas
+     *   plain `canvas.Image`) so the result stays a real, drawable canvas
      *   image -- a plain object merely duck-typing `ImageBitmap`'s shape is
      *   rejected by jsdom's `CanvasRenderingContext2D#drawImage` ("Image or
      *   Canvas expected").
@@ -39,7 +39,7 @@ function buildCanvasPolyfills (canvasModule) {
     // eslint-disable-next-line promise/avoid-new -- Own API
     const loadAsImageBitmap = (src) => new Promise((resolve, reject) => {
         const bitmap = new ImageBitmap();
-        // node-canvas's `Image` is not a DOM `EventTarget`, so it has no
+        // The canvas `Image` is not a DOM `EventTarget`, so it has no
         //   `addEventListener` -- only the classic `onload`/`onerror`
         //   callback properties.
         // eslint-disable-next-line unicorn/prefer-add-event-listener -- N/A
@@ -70,16 +70,16 @@ function buildCanvasPolyfills (canvasModule) {
             );
         }
 
-        // Handle canvas-like sources: a node-canvas `Canvas` (or our
+        // Handle canvas-like sources: a canvas `Canvas` (or our
         //   `OffscreenCanvas` polyfill's underlying canvas) exposes
         //   `toBuffer` directly, while jsdom's `HTMLCanvasElement` only
         //   exposes `toDataURL`
         if (typeof source === 'object' && source !== null &&
             'toBuffer' in source) {
-            const canvasLike = /** @type {{toBuffer: () => Buffer}} */ (
+            const canvasLike = /** @type {{toBuffer: (mime: string) => Buffer}} */ (
                 source
             );
-            return await loadAsImageBitmap(canvasLike.toBuffer());
+            return await loadAsImageBitmap(canvasLike.toBuffer('image/png'));
         }
         if (typeof source === 'object' && source !== null &&
             'toDataURL' in source) {
@@ -101,8 +101,8 @@ function buildCanvasPolyfills (canvasModule) {
     Constructor-type-returning-object-literal not parseable by jsdoc's
     type parser, though valid TypeScript */
 /**
- * @param {{Image: new () => import('canvas').Image}} canvasModule
- * @returns {new () => import('canvas').Image & {
+ * @param {{Image: new () => import('@napi-rs/canvas').Image}} canvasModule
+ * @returns {new () => import('@napi-rs/canvas').Image & {
  *   [Symbol.toStringTag]: string,
  *   close: () => void
  * }}
@@ -135,7 +135,7 @@ function buildImageBitmap (canvasModule) {
  * @param {{
  *   Canvas: new (
  *     width: number, height: number
- *   ) => import('canvas').Canvas
+ *   ) => import('@napi-rs/canvas').Canvas
  * }} canvasModule
  * @param {ReturnType<typeof buildImageBitmap>} ImageBitmap
  * @returns {new (width: number, height: number) => {
@@ -144,8 +144,8 @@ function buildImageBitmap (canvasModule) {
  *   height: number,
  *   getContext: (
  *     contextType: "2d"|"3d",
- *     contextAttributes?: import('canvas').NodeCanvasRenderingContext2DSettings
- *   ) => import('canvas').CanvasRenderingContext2D,
+ *     contextAttributes?: CanvasRenderingContext2DSettings
+ *   ) => import('@napi-rs/canvas').SKRSContext2D,
  *   transferToImageBitmap: () => InstanceType<typeof ImageBitmap>,
  *   convertToBlob: (options?: {type?: string}) => Promise<Blob>
  * }}
@@ -163,7 +163,7 @@ function buildOffscreenCanvas (canvasModule, ImageBitmap) {
          * @param {number} height
          */
         constructor (width, height) {
-            // Use node-canvas's headless Canvas instance
+            // Use the canvas package's headless Canvas instance
             this._canvas = new canvasModule.Canvas(width, height);
         }
 
@@ -184,9 +184,9 @@ function buildOffscreenCanvas (canvasModule, ImageBitmap) {
         // Mirror the standard getContext interface
         /**
          * @param {"2d"|"3d"} contextType
-         * @param {import('canvas').
+         * @param {import('@napi-rs/canvas').
          *   NodeCanvasRenderingContext2DSettings} [contextAttributes]
-         * @returns {import('canvas').CanvasRenderingContext2D}
+         * @returns {import('@napi-rs/canvas').SKRSContext2D}
          */
         getContext (contextType, contextAttributes) {
             if (contextType === '2d') {
@@ -205,7 +205,7 @@ function buildOffscreenCanvas (canvasModule, ImageBitmap) {
 
             // Convert the current canvas state to a synchronous buffer snapshot
             // and feed it directly to the ImageBitmap's source
-            bitmap.src = this._canvas.toBuffer();
+            bitmap.src = this._canvas.toBuffer('image/png');
 
             // Mirror the explicit width/height dimensions
             bitmap.width = this.width;
@@ -220,23 +220,15 @@ function buildOffscreenCanvas (canvasModule, ImageBitmap) {
          * @returns {Promise<Blob>}
          */
         convertToBlob (options) {
-            // eslint-disable-next-line promise/avoid-new -- Own API
-            return new Promise((resolve, reject) => {
-                // eslint-disable-next-line @stylistic/max-len -- Long
-                // eslint-disable-next-line promise/prefer-await-to-callbacks -- Own API
-                this._canvas.toBuffer((err, buffer) => {
-                    if (err) {
-                        reject(err);
-                        return;
-                    }
-                    resolve(
-                        // eslint-disable-next-line @stylistic/max-len -- Long
-                        // eslint-disable-next-line jsdoc/ts-ban-ts-comment -- TS6/7
-                        // @ts-ignore Ok
-                        new Blob([buffer], {type: options?.type || 'image/png'})
-                    );
-                });
-            });
+            const type = options?.type || 'image/png';
+            // Synchronous `toBuffer(mime)` avoids
+            //   node-canvas's callback form
+            const buffer = this._canvas.toBuffer(
+                type === 'image/jpeg' ? 'image/jpeg' : 'image/png'
+            );
+            // eslint-disable-next-line jsdoc/ts-ban-ts-comment -- TS6/7
+            // @ts-ignore Ok
+            return Promise.resolve(new Blob([buffer], {type}));
         }
     }
 

@@ -1,6 +1,4 @@
 import ashNazg from 'eslint-config-ash-nazg';
-import stylistic from '@stylistic/eslint-plugin';
-import markdown from '@eslint/markdown';
 
 const ashNazgNode = ashNazg(['sauron', 'node']);
 const nodePlugin = ashNazgNode.find((cfg) => cfg.plugins?.n)?.plugins?.n;
@@ -171,9 +169,7 @@ export default [
     },
     {
         plugins: {
-            n: nodePlugin,
-            '@stylistic': stylistic,
-            markdown
+            n: nodePlugin
         },
         rules: {
             // Disable for now

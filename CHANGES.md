@@ -1,5 +1,13 @@
 # typeson-registry
 
+## 16.0.0
+
+BREAKING CHANGES:
+- Polyfill usage requires @napi-rs/canvas instead of canvas
+
+- chore: switch canvas polyfill to use @napi-rs/canvas (restoring jsdom compatibility)
+- chore: update whatwg-url, devDeps.; update jsdom usage; remove now unneeded webgpu polyfill code
+
 ## 15.3.0
 
 - feat: add `temporal` type (`Temporal.Duration`, `Instant`, `PlainDate`,

@@ -343,20 +343,9 @@ back(); // 'abc'
 
 ## Development
 
-[node-canvas](https://github.com/Automattic/node-canvas) is used to test
-`ImageData`.
-
-Be sure to follow the installation steps.
-
-On Windows, besides following the
-[Windows installation steps](https://github.com/Automattic/node-canvas/wiki/Installation---Windows),
-[this](https://github.com/nodejs/node-gyp/issues/94#issuecomment-278587021)
-helped complete the installation. If you need to have it rebuilt, you can
-run `npm i` inside of the `node_modules/canvas` directory.
-
-The older repo-specific Windows DLL copy workaround is no longer needed with
-modern `canvas` versions. Follow the official node-canvas Windows installation
-instructions for your toolchain, and then run the project normally.
+[@napi-rs/canvas](https://github.com/Brooooooklyn/canvas) (prebuilt
+binaries; no native build step) is used by jsdom and to test `ImageData`
+and the `ImageBitmap`/`OffscreenCanvas` polyfills.
 
 ## See also
 

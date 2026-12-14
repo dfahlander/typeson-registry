@@ -10,21 +10,6 @@ function buildWebgpu ({create, globals}) {
     // Mix in WebGPU globals globally if required
     Object.assign(globalThis, globals);
 
-    Object.defineProperty(
-        globalThis.GPUCompilationMessage.prototype, Symbol.toStringTag, {
-            get () {
-                return 'GPUCompilationMessage';
-            }
-        }
-    );
-    Object.defineProperty(
-        globalThis.GPUCompilationInfo.prototype, Symbol.toStringTag, {
-            get () {
-                return 'GPUCompilationInfo';
-            }
-        }
-    );
-
     // Initialize the native GPU instance
     if (typeof navigator !== 'undefined' && !navigator.gpu) {
         // @ts-expect-error Not existing on NOde

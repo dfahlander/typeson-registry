@@ -8,7 +8,7 @@ import path from 'node:path';
 import {webcrypto} from 'node:crypto';
 
 import jsdom from 'jsdom';
-import * as canvas from 'canvas';
+import * as canvas from '@napi-rs/canvas';
 import {create, globals} from 'webgpu';
 
 import {
@@ -139,12 +139,12 @@ try {
     globalThis.crypto = /** @type {NodeMockAPI} */ (webcrypto);
 } catch {}
 
-// `canvas` (https://github.com/Automattic/node-canvas) provides the actual
+// `@napi-rs/canvas` (https://github.com/Brooooooklyn/canvas) provides the actual
 //   pixel-buffer backing for our `ImageBitmap`/`OffscreenCanvas`/
 //   `createImageBitmap` polyfills; it is supplied here (a devDependency of
 //   this repo) rather than being a dependency of the polyfills themselves,
 //   so consumers of `../../polyfills` are never forced onto a particular
-//   `canvas` version: https://github.com/Automattic/node-canvas/issues/876
+//   `canvas` version
 const {
     ImageBitmap,
     OffscreenCanvas,
